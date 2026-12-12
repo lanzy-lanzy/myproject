@@ -1,686 +1,441 @@
 {% extends "portfolio/base.html" %}
 {% load static %}
 
-{% block title %}NightlyDev | Technology Professional{% endblock %}
+{% block title %}NightlyDev | Software, systems &amp; device support{% endblock %}
 
 {% block content %}
-<canvas id="neural-particle-field" class="neural-particle-canvas" aria-hidden="true"></canvas>
-
-<section id="home" class="section-wrap min-h-[calc(100vh-5rem)] flex items-center">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-        <div class="grid lg:grid-cols-[1.02fr_0.98fr] gap-10 lg:gap-14 items-center">
-            <div class="space-y-8">
-                <div class="space-y-5">
-                    <p class="eyebrow reveal-up">Technology Professional</p>
-                    <h1 class="text-4xl sm:text-5xl md:text-7xl font-black leading-[0.98] text-balance reveal-up anim-delay-1">
-                        <span class="typewriter-word typewriter-nightly"><span class="typewriter-text">nightlydev</span></span>
-                        <span class="typewriter-word typewriter-build"><span class="typewriter-text">build</span></span>
-                        <span class="hero-headline-rest">practical apps and keep hardware running.</span>
-                    </h1>
-                    <p class="text-lg md:text-xl text-base-content/70 max-w-2xl leading-relaxed reveal-up anim-delay-2">
-                        I help clients move from tech problems to working solutions: mobile apps, modern websites, AI-assisted workflows, and dependable computer or laptop repair handled with clear communication.
-                    </p>
-                </div>
-
-                <div class="flex flex-wrap gap-3 reveal-up anim-delay-3">
-                    <a href="{% url 'portfolio:contact' %}" class="btn btn-primary shadow-lg shadow-primary/20">Discuss a Project</a>
-                    <a href="#services" class="btn btn-outline border-primary/40 text-base-content hover:border-primary">View Services</a>
-                </div>
-
-                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-2xl stagger-children">
-                    <div class="data-chip rounded-lg p-4">
-                        <p class="text-sm font-black text-primary uppercase">Mobile</p>
-                        <p class="text-xs uppercase tracking-wider text-base-content/55">Apps</p>
-                    </div>
-                    <div class="data-chip rounded-lg p-4">
-                        <p class="text-sm font-black text-secondary uppercase">Web</p>
-                        <p class="text-xs uppercase tracking-wider text-base-content/55">Systems</p>
-                    </div>
-                    <div class="data-chip rounded-lg p-4">
-                        <p class="text-sm font-black text-accent uppercase">AI</p>
-                        <p class="text-xs uppercase tracking-wider text-base-content/55">Assisted Dev</p>
-                    </div>
-                    <div class="data-chip rounded-lg p-4">
-                        <p class="text-sm font-black text-info uppercase">Repair</p>
-                        <p class="text-xs uppercase tracking-wider text-base-content/55">PC & Laptop</p>
-                    </div>
-                </div>
-            </div>
-
-            <div class="profile-card glass-panel rounded-lg p-5 md:p-7 lift-card reveal-right anim-delay-2">
-                <div class="relative z-[1]">
-                    <div class="profile-visual mx-auto">
-                        <span class="profile-orbit profile-orbit-a" aria-hidden="true"></span>
-                        <span class="profile-orbit profile-orbit-b" aria-hidden="true"></span>
-                        <span class="profile-grid" aria-hidden="true"></span>
-                        <figure class="profile-frame">
-                            <img src="{% static 'portfolio/img/profile.png' %}" alt="NightlyDev professional profile photo" class="profile-photo">
-                        </figure>
-                        <span class="profile-status">
-                            <span class="profile-status-dot"></span>
-                            Available
-                        </span>
-                    </div>
-                    <div class="identity-lockup">
-                        <p class="identity-kicker">NightlyDev Portfolio</p>
-                        <p class="identity-name">Gerlan B. Dorona</p>
-                        <span class="identity-line" aria-hidden="true"></span>
-                    </div>
-                    <div class="grid sm:grid-cols-3 gap-3 mt-6">
-                        <div class="data-chip identity-chip rounded-lg p-4">
-                            <p class="text-xs text-base-content/45">Role</p>
-                            <p class="font-bold text-primary">Developer</p>
-                        </div>
-                        <div class="data-chip identity-chip rounded-lg p-4">
-                            <p class="text-xs text-base-content/45">Support</p>
-                            <p class="font-bold text-secondary">Technician</p>
-                        </div>
-                        <div class="data-chip identity-chip rounded-lg p-4">
-                            <p class="text-xs text-base-content/45">Approach</p>
-                            <p class="font-bold text-accent">Practical</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<section id="about" class="section-wrap">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="glass-panel rounded-lg p-6 md:p-10 grid lg:grid-cols-[0.85fr_1.15fr] gap-8 items-center reveal-up">
-            <div>
-                <p class="eyebrow mb-4 reveal-left">About</p>
-                <h2 class="text-3xl md:text-5xl font-black leading-tight text-balance reveal-left anim-delay-1">A versatile builder for clients who need technology that simply works.</h2>
-            </div>
-            <div class="space-y-5 text-base-content/70 text-lg leading-relaxed reveal-right anim-delay-2">
-                <p>
-                    I work across the full technology layer: planning and building mobile or web applications, using AI-assisted development to move faster, and diagnosing the computers and laptops people rely on every day.
+<section id="home" class="hero">
+    <div class="container-page">
+        <div class="hero-grid">
+            <div class="hero-copy">
+                <p class="hero-kicker reveal">
+                    <span class="hero-status-dot" aria-hidden="true"></span>
+                    Freelance developer &amp; technician
                 </p>
-                <p>
-                    My value is range with follow-through. I can turn an idea into a working interface, automate a manual workflow, troubleshoot a slow machine, upgrade hardware, or explain the best next step without hiding behind jargon.
+
+                <h1 class="h-display mt-6 reveal delay-1">
+                    Useful software.<br>
+                    Reliable hardware.<br>
+                    <span class="serif-accent text-primary">Clear communication.</span>
+                </h1>
+
+                <p class="lead mt-6 reveal delay-2">
+                    I'm Gerlan — I help businesses ship web and mobile systems, apply AI where it actually helps, and keep the computers behind the work running.
                 </p>
-            </div>
-        </div>
-    </div>
-</section>
 
-<section id="skills" class="section-wrap">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="mb-10">
-            <p class="eyebrow mb-3 reveal-up">Skills</p>
-            <h2 class="text-3xl md:text-5xl font-black reveal-up anim-delay-1">Core Capabilities</h2>
-        </div>
+                <div class="hero-actions reveal delay-3">
+                    <a href="{% url 'portfolio:contact' %}" class="btn btn-primary">
+                        Start a project
+                        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M7 7h10v10"></path>
+                            <path d="M7 17 17 7"></path>
+                        </svg>
+                    </a>
+                    <a href="{% url 'portfolio:projects' %}" class="link-arrow">
+                        View selected work
+                        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M5 12h14"></path>
+                            <path d="m13 6 6 6-6 6"></path>
+                        </svg>
+                    </a>
+                </div>
 
-        {% if skills %}
-        <div class="flex flex-wrap gap-3 stagger-children">
-            {% for skill in skills %}
-            <span class="data-chip rounded-lg px-4 py-3 text-sm font-semibold">
-                {{ skill.name }}
-                {% if skill.category %}<span class="ml-2 text-base-content/45">{{ skill.category.name }}</span>{% endif %}
-            </span>
-            {% endfor %}
-        </div>
-        {% else %}
-        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4 stagger-children">
-            <div class="data-chip rounded-lg p-5">
-                <h3 class="font-bold text-primary">Mobile Development</h3>
-                <p class="mt-2 text-sm text-base-content/60 leading-relaxed">App screens, client workflows, responsive interfaces, and practical build planning for phone-first experiences.</p>
+                <dl class="hero-stats reveal delay-4">
+                    <div class="hero-stat">
+                        <dt>Projects delivered</dt>
+                        <dd>{% if project_count %}{{ project_count }}{% else %}20{% endif %}</dd>
+                    </div>
+                    <div class="hero-stat">
+                        <dt>Service areas</dt>
+                        <dd>04</dd>
+                    </div>
+                    <div class="hero-stat">
+                        <dt>Typical reply</dt>
+                        <dd>&lt; 24h</dd>
+                    </div>
+                </dl>
             </div>
-            <div class="data-chip rounded-lg p-5">
-                <h3 class="font-bold text-secondary">Web Development</h3>
-                <p class="mt-2 text-sm text-base-content/60 leading-relaxed">Django, Python, clean UI, admin tools, service pages, dashboards, and maintainable business websites.</p>
-            </div>
-            <div class="data-chip rounded-lg p-5">
-                <h3 class="font-bold text-accent">AI-Assisted Development</h3>
-                <p class="mt-2 text-sm text-base-content/60 leading-relaxed">Faster prototyping, workflow automation, smarter content, and AI-supported problem solving with human review.</p>
-            </div>
-            <div class="data-chip rounded-lg p-5">
-                <h3 class="font-bold text-info">Computer Repair</h3>
-                <p class="mt-2 text-sm text-base-content/60 leading-relaxed">Laptop diagnostics, upgrades, software cleanup, performance tuning, setup, maintenance, and honest repair guidance.</p>
-            </div>
-        </div>
-        {% endif %}
-    </div>
-</section>
 
-<section id="projects" class="section-wrap">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-10">
-            <div>
-                <p class="eyebrow mb-3 reveal-up">Projects</p>
-                <h2 class="text-3xl md:text-5xl font-black reveal-up anim-delay-1">Selected Build Work</h2>
-            </div>
-            <a href="{% url 'portfolio:projects' %}" class="btn btn-outline border-primary/40 reveal-right anim-delay-2">All Projects</a>
-        </div>
-
-        {% if projects %}
-        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 stagger-children">
-            {% for project in projects %}
-            <article class="glass-panel lift-card rounded-lg overflow-hidden">
-                {% if project.image %}
-                <figure class="aspect-video relative">
-                    <img src="{% static 'media/' %}{{ project.image.name }}" alt="{{ project.title }}" class="h-full w-full object-cover">
-                    <div class="absolute inset-0 bg-gradient-to-t from-base-100/75 via-transparent to-transparent"></div>
+            <div class="hero-visual reveal-right delay-1">
+                <figure class="portrait-card">
+                    <div class="portrait-media">
+                        <img
+                            src="{% static 'portfolio/img/profile.png' %}"
+                            alt="Portrait of Gerlan B. Dorona, developer and computer technician"
+                            width="1024"
+                            height="1024"
+                            fetchpriority="high"
+                        >
+                    </div>
+                    <figcaption class="portrait-meta">
+                        <div>
+                            <p class="portrait-name">Gerlan B. Dorona</p>
+                            <p class="portrait-role">Developer &amp; computer technician</p>
+                        </div>
+                        <span class="status-pill">Available</span>
+                    </figcaption>
                 </figure>
-                {% endif %}
-                <div class="card-body relative">
-                    <div class="flex items-start justify-between gap-3">
-                        <h3 class="card-title text-xl">{{ project.title }}</h3>
-                        <span class="badge {{ project.get_status_display_class }}">{{ project.get_status_display }}</span>
-                    </div>
-                    <p class="text-base-content/60">{{ project.short_description }}</p>
-                    {% if project.tech_stack %}
-                    <div class="flex flex-wrap gap-2 pt-2">
-                        {% for tech in project.tech_stack|slice:":4" %}
-                        <span class="badge badge-ghost">{{ tech }}</span>
-                        {% endfor %}
-                    </div>
-                    {% endif %}
-                    <div class="card-actions justify-end pt-3">
-                        {% if project.live_url %}<a href="{{ project.live_url }}" class="btn btn-sm btn-primary" target="_blank" rel="noopener">View</a>{% endif %}
-                        {% if project.repo_url %}<a href="{{ project.repo_url }}" class="btn btn-sm btn-outline" target="_blank" rel="noopener">Code</a>{% endif %}
-                    </div>
+
+                <div class="hero-note" aria-hidden="true">
+                    <span class="hero-note-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="m12 3-9 5 9 5 9-5-9-5Z"></path>
+                            <path d="m3 13 9 5 9-5"></path>
+                        </svg>
+                    </span>
+                    <span>
+                        <span class="hero-note-kicker">Current stack</span>
+                        <span class="hero-note-text">Django · HTMX · Tailwind</span>
+                    </span>
                 </div>
-            </article>
-            {% endfor %}
+            </div>
         </div>
-        {% else %}
-        <div class="glass-panel rounded-lg p-6 text-base-content/65">
-            Project examples can include mobile app concepts, Django websites, AI-assisted tools, repair case studies, and client support work.
-        </div>
-        {% endif %}
     </div>
 </section>
 
-<section id="experience" class="section-wrap">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="mb-10">
-            <p class="eyebrow mb-3 reveal-up">Experience</p>
-            <h2 class="text-3xl md:text-5xl font-black reveal-up anim-delay-1">Professional Focus</h2>
+<div id="skills" class="toolbelt" role="region" aria-label="Technologies and capabilities">
+    <div class="toolbelt-track">
+        <div class="toolbelt-group">
+            <span class="toolbelt-item">Python</span>
+            <span class="toolbelt-item">Django</span>
+            <span class="toolbelt-item">HTMX</span>
+            <span class="toolbelt-item">Tailwind CSS</span>
+            <span class="toolbelt-item">Alpine.js</span>
+            <span class="toolbelt-item">Android</span>
+            <span class="toolbelt-item">Computer vision</span>
+            <span class="toolbelt-item">AI workflows</span>
+            <span class="toolbelt-item">POS &amp; inventory</span>
+            <span class="toolbelt-item">Hardware diagnostics</span>
+        </div>
+        <div class="toolbelt-group" aria-hidden="true">
+            <span class="toolbelt-item">Python</span>
+            <span class="toolbelt-item">Django</span>
+            <span class="toolbelt-item">HTMX</span>
+            <span class="toolbelt-item">Tailwind CSS</span>
+            <span class="toolbelt-item">Alpine.js</span>
+            <span class="toolbelt-item">Android</span>
+            <span class="toolbelt-item">Computer vision</span>
+            <span class="toolbelt-item">AI workflows</span>
+            <span class="toolbelt-item">POS &amp; inventory</span>
+            <span class="toolbelt-item">Hardware diagnostics</span>
+        </div>
+    </div>
+</div>
+
+<section id="about" class="section">
+    <div class="container-page">
+        <div class="section-head">
+            <div>
+                <p class="eyebrow reveal">About</p>
+                <h2 class="h-section mt-4 reveal delay-1">
+                    One partner for the product
+                    <span class="serif-accent">and</span>
+                    the machine it runs on.
+                </h2>
+            </div>
+            <p class="section-intro reveal delay-2">
+                A developer's eye for systems, a technician's respect for the hardware underneath — and a preference for plain answers.
+            </p>
         </div>
 
-        {% if timeline_events %}
-        <div class="space-y-6 max-w-3xl stagger-children">
-            {% for event in timeline_events %}
-            <article class="glass-panel lift-card rounded-lg p-6 border-l-2 border-primary/60">
-                <div class="flex flex-wrap items-center gap-3">
-                    <h3 class="font-semibold text-lg">{{ event.title }}</h3>
-                    {% if event.is_present %}<span class="badge badge-primary badge-sm">Current</span>{% endif %}
-                </div>
-                {% if event.organization %}<p class="text-base-content/70">{{ event.organization }}</p>{% endif %}
-                <p class="text-sm text-base-content/45">{{ event.get_date_range }}</p>
-                {% if event.description %}<p class="text-base-content/60 mt-2">{{ event.description }}</p>{% endif %}
-            </article>
-            {% endfor %}
+        <div class="about-grid">
+            <div class="about-copy reveal">
+                <p class="about-statement">
+                    The best technology work feels simple on the surface, even when there is a lot happening underneath.
+                </p>
+                <p class="body-copy mt-5">
+                    I work across the full layer: planning and building Django systems, shaping mobile-first interfaces, applying AI-assisted workflows, and diagnosing the computers and laptops people depend on every day.
+                </p>
+                <p class="body-copy">
+                    That range means fewer handoffs and more follow-through. You get clear decisions, working software, and someone who can still help when the device — not just the code — is the problem.
+                </p>
+            </div>
+
+            <aside class="fact-panel reveal delay-1" aria-label="At a glance">
+                <p class="mono-label">At a glance</p>
+                <dl>
+                    <div class="fact-row">
+                        <dt class="fact-label">Based in</dt>
+                        <dd class="fact-value">Philippines</dd>
+                    </div>
+                    <div class="fact-row">
+                        <dt class="fact-label">Working</dt>
+                        <dd class="fact-value">Remote worldwide</dd>
+                    </div>
+                    <div class="fact-row">
+                        <dt class="fact-label">Focus</dt>
+                        <dd class="fact-value">Software &amp; hardware</dd>
+                    </div>
+                    <div class="fact-row">
+                        <dt class="fact-label">Reply time</dt>
+                        <dd class="fact-value">Within 24 hours</dd>
+                    </div>
+                </dl>
+            </aside>
         </div>
-        {% else %}
-        <div class="grid md:grid-cols-3 gap-5 stagger-children">
-            <article class="glass-panel lift-card rounded-lg p-6 border-l-2 border-primary/60">
-                <h3 class="font-semibold text-lg">Software that serves the business</h3>
-                <p class="text-base-content/60 mt-2">I focus on clear user flows, maintainable code, and practical features that reduce manual work.</p>
-            </article>
-            <article class="glass-panel lift-card rounded-lg p-6 border-l-2 border-secondary/60">
-                <h3 class="font-semibold text-lg">AI used with judgment</h3>
-                <p class="text-base-content/60 mt-2">I use AI to accelerate development, organize ideas, and build smarter tools while keeping decisions human-led.</p>
-            </article>
-            <article class="glass-panel lift-card rounded-lg p-6 border-l-2 border-accent/60">
-                <h3 class="font-semibold text-lg">Hands-on technical support</h3>
-                <p class="text-base-content/60 mt-2">I understand the hardware side too, from troubleshooting and upgrades to keeping devices stable for everyday work.</p>
-            </article>
-        </div>
-        {% endif %}
     </div>
 </section>
 
-<section id="services" class="section-wrap">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="mb-10">
-            <p class="eyebrow mb-3 reveal-up">Services</p>
-            <h2 class="text-3xl md:text-5xl font-black reveal-up anim-delay-1">Ways I Can Help</h2>
+<section id="services" class="section">
+    <div class="container-page">
+        <div class="section-head">
+            <div>
+                <p class="eyebrow reveal">Services</p>
+                <h2 class="h-section mt-4 reveal delay-1">Built around the work you actually do.</h2>
+            </div>
+            <div class="reveal delay-2">
+                <p class="section-intro">
+                    From first prototype to the machine on your desk — one practical thread from problem to result.
+                </p>
+                <a href="{% url 'portfolio:contact' %}" class="link-arrow mt-4">
+                    Discuss a project
+                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M5 12h14"></path>
+                        <path d="m13 6 6 6-6 6"></path>
+                    </svg>
+                </a>
+            </div>
         </div>
 
         {% if services %}
-        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 stagger-children">
+        <div class="service-grid">
             {% for service in services %}
-            <article class="glass-panel lift-card rounded-lg p-6">
-                <div class="card-body">
-                    <h3 class="card-title">{{ service.title }}</h3>
-                    <p class="text-base-content/60">{{ service.description }}</p>
+            <a href="{% url 'portfolio:contact' %}" class="service-card group reveal" style="--reveal-delay: {% widthratio forloop.counter0 1 70 %}ms" aria-label="Discuss {{ service.title }}">
+                <div class="service-top">
+                    <span class="service-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="m12 3-9 5 9 5 9-5-9-5Z"></path>
+                            <path d="m3 13 9 5 9-5"></path>
+                        </svg>
+                    </span>
+                    <span class="service-index">{{ forloop.counter|stringformat:"02d" }}</span>
+                </div>
+                <h3 class="h-card service-title">{{ service.title }}</h3>
+                <p class="service-copy">{{ service.description }}</p>
+            </a>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="service-grid">
+            <a href="{% url 'portfolio:contact' %}" class="service-card reveal" style="--reveal-delay: 0ms" aria-label="Discuss web system development">
+                <div class="service-top">
+                    <span class="service-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="m16 18 6-6-6-6"></path>
+                            <path d="m8 6-6 6 6 6"></path>
+                        </svg>
+                    </span>
+                    <span class="service-index">01</span>
+                </div>
+                <h3 class="h-card service-title">Web systems &amp; product development</h3>
+                <p class="service-copy">Django-backed portals, dashboards, and business tools built around real workflows — not demos.</p>
+                <div class="service-tags">
+                    <span class="service-tag">Django</span>
+                    <span class="service-tag">HTMX</span>
+                    <span class="service-tag">Tailwind</span>
+                </div>
+            </a>
+
+            <a href="{% url 'portfolio:contact' %}" class="service-card reveal" style="--reveal-delay: 70ms" aria-label="Discuss mobile app development">
+                <div class="service-top">
+                    <span class="service-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect width="14" height="20" x="5" y="2" rx="2"></rect>
+                            <path d="M12 18h.01"></path>
+                        </svg>
+                    </span>
+                    <span class="service-index">02</span>
+                </div>
+                <h3 class="h-card service-title">Mobile experiences</h3>
+                <p class="service-copy">Android-first applications with clear flows, clean interfaces, and dependable behavior where connectivity is thin.</p>
+                <div class="service-tags">
+                    <span class="service-tag">Android</span>
+                    <span class="service-tag">APIs</span>
+                    <span class="service-tag">Offline-first</span>
+                </div>
+            </a>
+
+            <a href="{% url 'portfolio:contact' %}" class="service-card reveal" style="--reveal-delay: 140ms" aria-label="Discuss AI-assisted development">
+                <div class="service-top">
+                    <span class="service-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="m12 3 1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z"></path>
+                            <path d="M19 15v3"></path>
+                            <path d="M17.5 16.5h3"></path>
+                        </svg>
+                    </span>
+                    <span class="service-index">03</span>
+                </div>
+                <h3 class="h-card service-title">AI-assisted workflows</h3>
+                <p class="service-copy">Practical AI features and automations that reduce repetitive work while keeping important decisions human-reviewed.</p>
+                <div class="service-tags">
+                    <span class="service-tag">Computer vision</span>
+                    <span class="service-tag">Automation</span>
+                    <span class="service-tag">Prototyping</span>
+                </div>
+            </a>
+
+            <a href="{% url 'portfolio:contact' %}" class="service-card reveal" style="--reveal-delay: 210ms" aria-label="Discuss computer and laptop repair">
+                <div class="service-top">
+                    <span class="service-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76Z"></path>
+                        </svg>
+                    </span>
+                    <span class="service-index">04</span>
+                </div>
+                <h3 class="h-card service-title">Computer &amp; laptop support</h3>
+                <p class="service-copy">Diagnostics, upgrades, system cleanup, and maintenance that keep everyday devices fast, stable, and ready.</p>
+                <div class="service-tags">
+                    <span class="service-tag">Diagnostics</span>
+                    <span class="service-tag">Upgrades</span>
+                    <span class="service-tag">Tune-ups</span>
+                </div>
+            </a>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+<section id="work" class="section">
+    <div class="container-page">
+        <div class="section-head">
+            <div>
+                <p class="eyebrow reveal">Selected work</p>
+                <h2 class="h-section mt-4 reveal delay-1">Systems built for real operations.</h2>
+            </div>
+            <div class="reveal delay-2">
+                <p class="section-intro">
+                    A selection of web platforms, AI tools, and mobile systems designed around real users and real constraints.
+                </p>
+                <a href="{% url 'portfolio:projects' %}" class="link-arrow mt-4">
+                    All {% if project_count %}{{ project_count }}{% endif %} projects
+                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M5 12h14"></path>
+                        <path d="m13 6 6 6-6 6"></path>
+                    </svg>
+                </a>
+            </div>
+        </div>
+
+        {% if projects %}
+        <div class="work-grid">
+            {% for project in projects|slice:":4" %}
+            <article class="project-card reveal" style="--reveal-delay: {% widthratio forloop.counter0 1 70 %}ms">
+                <div class="project-media">
+                    {% if project.image %}
+                    <img
+                        src="{% static 'media/' %}{{ project.image.name }}"
+                        alt="Interface preview for {{ project.title }}"
+                        loading="lazy"
+                        decoding="async"
+                    >
+                    {% else %}
+                    <span class="project-placeholder">Project preview</span>
+                    {% endif %}
+                </div>
+                <div class="project-body">
+                    <div class="project-meta">
+                        <span>Case {{ forloop.counter|stringformat:"02d" }}</span>
+                        <span class="project-status">{{ project.get_status_display }}</span>
+                    </div>
+                    <h3 class="project-title">{{ project.title }}</h3>
+                    <p class="project-description">{{ project.short_description }}</p>
+                    {% if project.tech_stack %}
+                    <div class="project-tags">
+                        {% for tech in project.tech_stack|slice:":3" %}
+                        <span class="project-tag">{{ tech }}</span>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                    {% if project.live_url or project.repo_url %}
+                    <div class="project-footer">
+                        {% if project.live_url %}
+                        <a href="{{ project.live_url }}" class="link-arrow" target="_blank" rel="noopener">View project</a>
+                        {% endif %}
+                        {% if project.repo_url %}
+                        <a href="{{ project.repo_url }}" class="link-arrow" target="_blank" rel="noopener">Source code</a>
+                        {% endif %}
+                    </div>
+                    {% endif %}
                 </div>
             </article>
             {% endfor %}
         </div>
         {% else %}
-        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 stagger-children">
-            <article class="glass-panel lift-card rounded-lg p-6">
-                <h3 class="card-title">Mobile App Development</h3>
-                <p class="text-base-content/60 mt-3">Plan, design, and build mobile-first experiences for service businesses, internal teams, and customer workflows.</p>
-            </article>
-            <article class="glass-panel lift-card rounded-lg p-6">
-                <h3 class="card-title">Web Development</h3>
-                <p class="text-base-content/60 mt-3">Create professional websites, Django applications, admin panels, dashboards, and reliable online tools.</p>
-            </article>
-            <article class="glass-panel lift-card rounded-lg p-6">
-                <h3 class="card-title">AI-Assisted Development</h3>
-                <p class="text-base-content/60 mt-3">Use AI to prototype faster, automate repetitive work, improve content workflows, and make software projects more efficient.</p>
-            </article>
-            <article class="glass-panel lift-card rounded-lg p-6">
-                <h3 class="card-title">Computer & Laptop Repair</h3>
-                <p class="text-base-content/60 mt-3">Diagnose issues, clean up systems, install software, upgrade parts, recover performance, and keep devices work-ready.</p>
-            </article>
+        <div class="empty-state">
+            <p class="h-card">Project showcase coming soon.</p>
+            <p class="body-copy mt-2">A detailed portfolio of recent builds is being prepared.</p>
         </div>
         {% endif %}
     </div>
 </section>
-{% endblock %}
 
-{% block extra_js %}
-{{ block.super }}
-<script>
-(function() {
-    const canvas = document.getElementById('neural-particle-field');
-    if (!canvas) return;
+<section id="process" class="section">
+    <div class="container-page">
+        <div class="section-head">
+            <div>
+                <p class="eyebrow reveal">Process</p>
+                <h2 class="h-section mt-4 reveal delay-1">A clear process, from first message to after launch.</h2>
+            </div>
+            <p class="section-intro reveal delay-2">
+                You always know what is happening, what comes next, and why — with room to change course before it costs you.
+            </p>
+        </div>
 
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const ctx = canvas.getContext('2d', { alpha: true });
-    const config = {
-        fadeDuration: 1500,
-        maxParticles: 190,
-        baseSpawnRate: 0.018,
-        speedSpawnBoost: 0.036,
-        connectionDistance: 78,
-        pointerEase: 0.72,
-        idlePulseRate: 0.42,
-        ambientDensity: 0.000032,
-        maxConnectionChecks: 720
-    };
+        <div class="process-grid">
+            <article class="process-step reveal">
+                <p class="process-number">01</p>
+                <h3 class="h-card">Discover</h3>
+                <p>We define the problem, the people using it, and what success should look like before any code gets written.</p>
+            </article>
+            <article class="process-step reveal delay-1">
+                <p class="process-number">02</p>
+                <h3 class="h-card">Build</h3>
+                <p>Short iterations and working previews keep decisions visible. You can test the product as it takes shape.</p>
+            </article>
+            <article class="process-step reveal delay-2">
+                <p class="process-number">03</p>
+                <h3 class="h-card">Support</h3>
+                <p>Launch help, documentation, fixes, and hands-on device support — so the system stays useful after delivery.</p>
+            </article>
+        </div>
+    </div>
+</section>
 
-    let width = 0;
-    let height = 0;
-    let dpr = 1;
-    let animationId = 0;
-    let lastTime = performance.now();
-    let spawnCarry = 0;
-    let idleCarry = 0;
-    let palette = null;
-    const particles = [];
-    const pointer = {
-        x: window.innerWidth * 0.5,
-        y: window.innerHeight * 0.38,
-        targetX: window.innerWidth * 0.5,
-        targetY: window.innerHeight * 0.38,
-        previousX: window.innerWidth * 0.5,
-        previousY: window.innerHeight * 0.38,
-        lastEventTime: performance.now(),
-        speed: 0,
-        smoothSpeed: 0,
-        active: false
-    };
+<section id="cta" class="section">
+    <div class="container-page">
+        <div class="cta-panel reveal">
+            <div class="cta-content">
+                <p class="eyebrow">Start a project</p>
+                <h2 class="cta-title">
+                    Tell me what is
+                    <span class="serif-accent">slowing you down.</span>
+                </h2>
+                <p class="cta-copy">
+                    Whether it is a new app, a manual workflow, or a machine that will not cooperate — I will help you find the most practical path forward.
+                </p>
+                <div class="cta-actions">
+                    <a href="{% url 'portfolio:contact' %}" class="btn btn-primary">
+                        Start a conversation
+                        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M7 7h10v10"></path>
+                            <path d="M7 17 17 7"></path>
+                        </svg>
+                    </a>
+                    <span class="cta-note">Usually replies within one business day.</span>
+                </div>
+            </div>
 
-    function resolveColor(customProperty, fallback) {
-        const probe = document.createElement('span');
-        probe.style.color = `var(${customProperty}, ${fallback})`;
-        probe.style.position = 'absolute';
-        probe.style.pointerEvents = 'none';
-        probe.style.visibility = 'hidden';
-        document.body.appendChild(probe);
-        const color = getComputedStyle(probe).color || fallback;
-        probe.remove();
-        const match = color.match(/rgba?\(([^)]+)\)/);
-        if (!match) return fallback;
-        const channels = match[1].split(',').slice(0, 3).map(function(channel) {
-            return Number.parseFloat(channel.trim());
-        });
-        return `rgb(${channels[0]}, ${channels[1]}, ${channels[2]})`;
-    }
-
-    function refreshPalette() {
-        palette = [
-            resolveColor('--color-primary', 'rgb(125, 249, 255)'),
-            resolveColor('--color-secondary', 'rgb(207, 178, 255)'),
-            resolveColor('--color-accent', 'rgb(186, 255, 209)'),
-            resolveColor('--color-info', 'rgb(96, 165, 250)')
-        ];
-    }
-
-    function resizeCanvas() {
-        dpr = Math.min(window.devicePixelRatio || 1, 2);
-        width = window.innerWidth;
-        height = window.innerHeight;
-        canvas.width = Math.floor(width * dpr);
-        canvas.height = Math.floor(height * dpr);
-        canvas.style.width = `${width}px`;
-        canvas.style.height = `${height}px`;
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        seedAmbientParticles();
-    }
-
-    function randomBetween(min, max) {
-        return min + Math.random() * (max - min);
-    }
-
-    function makeParticle(x, y, speed, angleOverride) {
-        const movementIntensity = Math.min(speed / 1300, 1);
-        const angle = angleOverride ?? randomBetween(0, Math.PI * 2);
-        const velocity = randomBetween(0.18, 1.2) + movementIntensity * randomBetween(0.75, 2.2);
-        const paletteIndex = Math.floor(Math.random() * palette.length);
-
-        return {
-            x: x + randomBetween(-8, 8) + Math.cos(angle) * randomBetween(0, 18 + movementIntensity * 18),
-            y: y + randomBetween(-8, 8) + Math.sin(angle) * randomBetween(0, 18 + movementIntensity * 18),
-            vx: Math.cos(angle) * velocity + randomBetween(-0.16, 0.16),
-            vy: Math.sin(angle) * velocity + randomBetween(-0.16, 0.16),
-            age: 0,
-            life: config.fadeDuration * randomBetween(0.76, 1.28),
-            size: randomBetween(1.1, 2.7) + movementIntensity * randomBetween(0.5, 2.2),
-            color: palette[paletteIndex],
-            linkRange: config.connectionDistance * randomBetween(0.72, 1.18),
-            pulse: randomBetween(0, Math.PI * 2),
-            spin: randomBetween(-0.028, 0.028),
-            drift: randomBetween(-0.006, 0.006),
-            trailLength: randomBetween(7, 18) + movementIntensity * randomBetween(12, 34),
-            ambient: false,
-            dataBit: Math.random() > 0.86
-        };
-    }
-
-    function makeAmbientParticle() {
-        const particle = makeParticle(randomBetween(0, width), randomBetween(0, height), randomBetween(40, 180));
-        particle.ambient = true;
-        particle.age = randomBetween(0, particle.life * 0.72);
-        particle.life = randomBetween(7000, 14000);
-        particle.size *= 0.68;
-        particle.trailLength = randomBetween(5, 13);
-        particle.vx *= 0.38;
-        particle.vy *= 0.38;
-        return particle;
-    }
-
-    function seedAmbientParticles() {
-        if (!palette) return;
-
-        const ambientTarget = Math.min(70, Math.max(32, Math.floor(width * height * config.ambientDensity)));
-        particles.length = Math.min(particles.length, config.maxParticles - ambientTarget);
-        let ambientCount = particles.reduce(function(count, particle) {
-            return count + (particle.ambient ? 1 : 0);
-        }, 0);
-
-        while (ambientCount < ambientTarget) {
-            particles.unshift(makeAmbientParticle());
-            ambientCount += 1;
-        }
-    }
-
-    function addParticles(count, x, y, speed, directionalAngle) {
-        for (let i = 0; i < count; i += 1) {
-            const angle = directionalAngle == null
-                ? undefined
-                : directionalAngle + Math.PI + randomBetween(-0.9, 0.9);
-            particles.push(makeParticle(x, y, speed, angle));
-        }
-
-        if (particles.length > config.maxParticles) {
-            particles.splice(0, particles.length - config.maxParticles);
-        }
-    }
-
-    function addTrailParticles(count, fromX, fromY, toX, toY, speed, directionalAngle) {
-        for (let i = 0; i < count; i += 1) {
-            const progress = count === 1 ? 1 : i / (count - 1);
-            const jitter = randomBetween(-8, 8);
-            addParticles(
-                1,
-                fromX + (toX - fromX) * progress + jitter,
-                fromY + (toY - fromY) * progress + jitter,
-                speed,
-                directionalAngle
-            );
-        }
-    }
-
-    function updatePointer() {
-        pointer.smoothSpeed += (pointer.speed - pointer.smoothSpeed) * 0.16;
-        pointer.speed *= 0.9;
-    }
-
-    function drawParticle(particle, alpha) {
-        const radius = particle.size * (0.8 + Math.sin(particle.pulse) * 0.16);
-        const velocityAngle = Math.atan2(particle.vy, particle.vx);
-        const tailX = Math.cos(velocityAngle) * particle.trailLength;
-        const tailY = Math.sin(velocityAngle) * particle.trailLength;
-
-        ctx.save();
-        ctx.globalCompositeOperation = 'lighter';
-        ctx.shadowColor = particle.color;
-        ctx.shadowBlur = particle.ambient ? 5 : 16 + particle.size * 3;
-        ctx.lineCap = 'round';
-        ctx.globalAlpha = alpha * (particle.ambient ? 0.32 : 0.78);
-        ctx.strokeStyle = particle.color;
-        ctx.lineWidth = Math.max(1, radius * 1.15);
-        ctx.beginPath();
-        ctx.moveTo(particle.x - tailX, particle.y - tailY);
-        ctx.lineTo(particle.x + tailX * 0.18, particle.y + tailY * 0.18);
-        ctx.stroke();
-
-        ctx.globalAlpha = alpha * (particle.ambient ? 0.42 : 0.9);
-        ctx.fillStyle = particle.color;
-        ctx.beginPath();
-        ctx.arc(particle.x, particle.y, Math.max(0.7, radius * 0.58), 0, Math.PI * 2);
-        ctx.fill();
-
-        if (particle.dataBit) {
-            ctx.globalAlpha = alpha * 0.34;
-            ctx.shadowBlur = 9;
-            ctx.strokeStyle = particle.color;
-            ctx.lineWidth = 1;
-            ctx.strokeRect(particle.x - radius * 1.4, particle.y - radius * 1.4, radius * 2.8, radius * 2.8);
-        }
-        ctx.restore();
-    }
-
-    function drawConnections() {
-        ctx.save();
-        ctx.globalCompositeOperation = 'lighter';
-        let checks = 0;
-        for (let i = 0; i < particles.length; i += 1) {
-            const a = particles[i];
-            const alphaA = 1 - a.age / a.life;
-            if (alphaA <= 0) continue;
-
-            if (!a.ambient) {
-                for (let j = i + 1; j < particles.length; j += 1) {
-                    checks += 1;
-                    if (checks > config.maxConnectionChecks) break;
-
-                    const b = particles[j];
-                    if (b.ambient) continue;
-
-                    const dx = a.x - b.x;
-                    const dy = a.y - b.y;
-                    const distance = Math.hypot(dx, dy);
-                    const limit = Math.min(a.linkRange, b.linkRange);
-                    if (distance > limit) continue;
-
-                    const alphaB = 1 - b.age / b.life;
-                    const connectionAlpha = (1 - distance / limit) * Math.min(alphaA, alphaB) * 0.18;
-                    ctx.globalAlpha = connectionAlpha;
-                    ctx.strokeStyle = a.color;
-                    ctx.lineWidth = 0.55;
-                    ctx.beginPath();
-                    ctx.moveTo(a.x, a.y);
-                    ctx.lineTo(b.x, b.y);
-                    ctx.stroke();
-                }
-            }
-
-            const cursorDistance = a.ambient ? Infinity : Math.hypot(a.x - pointer.x, a.y - pointer.y);
-            const cursorRange = 118 + Math.min(pointer.smoothSpeed / 12, 82);
-            if (cursorDistance < cursorRange) {
-                ctx.globalAlpha = (1 - cursorDistance / cursorRange) * alphaA * 0.22;
-                ctx.strokeStyle = a.color;
-                ctx.lineWidth = 0.65;
-                ctx.beginPath();
-                ctx.moveTo(a.x, a.y);
-                ctx.lineTo(pointer.x, pointer.y);
-                ctx.stroke();
-            }
-        }
-        ctx.restore();
-    }
-
-    function drawCursorCore() {
-        const energy = Math.min(pointer.smoothSpeed / 900, 1);
-        const radius = 16 + energy * 18;
-        const gradient = ctx.createRadialGradient(pointer.x, pointer.y, 0, pointer.x, pointer.y, radius * 2.8);
-        gradient.addColorStop(0, 'rgba(255, 255, 255, 0.72)');
-        gradient.addColorStop(0.24, 'rgba(125, 249, 255, 0.34)');
-        gradient.addColorStop(0.64, 'rgba(207, 178, 255, 0.12)');
-        gradient.addColorStop(1, 'rgba(125, 249, 255, 0)');
-
-        ctx.save();
-        ctx.globalCompositeOperation = 'lighter';
-        ctx.fillStyle = gradient;
-        ctx.beginPath();
-        ctx.arc(pointer.x, pointer.y, radius * 2.8, 0, Math.PI * 2);
-        ctx.fill();
-
-        ctx.globalAlpha = 0.38 + energy * 0.35;
-        ctx.strokeStyle = palette[0];
-        ctx.lineWidth = 1;
-        ctx.setLineDash([5, 8]);
-        ctx.beginPath();
-        ctx.arc(pointer.x, pointer.y, radius, 0, Math.PI * 2);
-        ctx.stroke();
-        ctx.restore();
-    }
-
-    function animate(now) {
-        const delta = Math.min(now - lastTime, 34);
-        lastTime = now;
-
-        ctx.clearRect(0, 0, width, height);
-        if (prefersReducedMotion.matches) {
-            animationId = window.requestAnimationFrame(animate);
-            return;
-        }
-
-        updatePointer();
-
-        const dx = pointer.x - pointer.previousX;
-        const dy = pointer.y - pointer.previousY;
-        const directionalAngle = Math.atan2(dy, dx);
-        const movement = Math.hypot(dx, dy);
-        const speedFactor = Math.min(pointer.smoothSpeed / 1100, 1);
-
-        spawnCarry += delta * (config.baseSpawnRate + speedFactor * config.speedSpawnBoost);
-        if (movement > 0.28) {
-            spawnCarry += Math.min(movement / 36, 2.2);
-        }
-
-        const burstCount = Math.min(Math.floor(spawnCarry), 10);
-        if (burstCount > 0) {
-            addParticles(burstCount, pointer.x, pointer.y, pointer.smoothSpeed, directionalAngle);
-            spawnCarry -= burstCount;
-        }
-
-        idleCarry += delta * config.idlePulseRate * 0.001;
-        if (!pointer.active && idleCarry > 1) {
-            const idleX = width * (0.18 + Math.random() * 0.64);
-            const idleY = height * (0.18 + Math.random() * 0.54);
-            addParticles(1, idleX, idleY, 120, undefined);
-            idleCarry = 0;
-        }
-
-        for (let i = particles.length - 1; i >= 0; i -= 1) {
-            const particle = particles[i];
-            particle.age += delta;
-            if (particle.age >= particle.life) {
-                if (particle.ambient) {
-                    particles[i] = makeAmbientParticle();
-                    continue;
-                }
-                particles.splice(i, 1);
-                continue;
-            }
-
-            const alpha = 1 - particle.age / particle.life;
-            const magnet = particle.ambient
-                ? (pointer.active ? 0.00028 : 0.00004)
-                : (pointer.active ? 0.00048 + speedFactor * 0.00058 : 0.00018);
-            const pullX = (pointer.x - particle.x) * magnet * delta;
-            const pullY = (pointer.y - particle.y) * magnet * delta;
-            particle.vx += pullX + Math.sin(particle.age * particle.drift + particle.pulse) * 0.006;
-            particle.vy += pullY + Math.cos(particle.age * particle.drift + particle.pulse) * 0.006;
-            particle.vx *= 0.992;
-            particle.vy *= 0.992;
-            particle.x += particle.vx * delta * 0.06;
-            particle.y += particle.vy * delta * 0.06;
-            particle.pulse += 0.035 + Math.abs(particle.spin);
-
-            drawParticle(particle, alpha);
-        }
-
-        drawConnections();
-        if (pointer.active) drawCursorCore();
-        pointer.previousX = pointer.x;
-        pointer.previousY = pointer.y;
-
-        animationId = window.requestAnimationFrame(animate);
-    }
-
-    function handlePointerMove(event) {
-        const now = performance.now();
-        const x = event.clientX;
-        const y = event.clientY;
-        const lastX = pointer.x;
-        const lastY = pointer.y;
-        const distance = Math.hypot(x - lastX, y - lastY);
-        const elapsed = Math.max(now - pointer.lastEventTime, 16);
-
-        pointer.previousX = lastX;
-        pointer.previousY = lastY;
-        pointer.x = x;
-        pointer.y = y;
-        pointer.targetX = x;
-        pointer.targetY = y;
-        pointer.speed = Math.min((distance / elapsed) * 1000, 2600);
-        pointer.lastEventTime = now;
-        pointer.active = true;
-
-        if (distance > 24) {
-            addTrailParticles(
-                Math.min(10, Math.ceil(distance / 34)),
-                lastX,
-                lastY,
-                x,
-                y,
-                pointer.speed,
-                Math.atan2(y - lastY, x - lastX)
-            );
-        }
-    }
-
-    function handlePointerLeave() {
-        pointer.active = false;
-    }
-
-    function observeThemeChanges() {
-        const observer = new MutationObserver(refreshPalette);
-        observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
-    }
-
-    refreshPalette();
-    resizeCanvas();
-    observeThemeChanges();
-    window.addEventListener('resize', resizeCanvas, { passive: true });
-    window.addEventListener('pointermove', handlePointerMove, { passive: true });
-    window.addEventListener('pointerleave', handlePointerLeave, { passive: true });
-    animationId = window.requestAnimationFrame(animate);
-
-    window.addEventListener('beforeunload', function() {
-        window.cancelAnimationFrame(animationId);
-    }, { once: true });
-})();
-</script>
+            <aside class="cta-brief">
+                <p class="cta-brief-title">A useful first message includes</p>
+                <ul>
+                    <li>The outcome you need</li>
+                    <li>A rough timeline</li>
+                    <li>Budget range, if known</li>
+                </ul>
+            </aside>
+        </div>
+    </div>
+</section>
 {% endblock %}

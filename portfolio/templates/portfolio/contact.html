@@ -1,43 +1,59 @@
 {% extends "portfolio/base.html" %}
 
 {% block title %}Contact | NightlyDev{% endblock %}
+{% block page_id %}contact{% endblock %}
 
 {% block content %}
-<section class="section-wrap min-h-[calc(100vh-5rem)] flex items-center">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-        <div class="grid lg:grid-cols-[0.9fr_1.1fr] gap-8 lg:gap-12 items-center">
-            <div class="space-y-7">
-                <div class="space-y-4">
-                    <p class="eyebrow reveal-up">Contact</p>
-                    <h1 class="text-5xl md:text-7xl font-black leading-none text-balance reveal-up anim-delay-1">
-                        Let's solve your next technology problem.
-                    </h1>
-                    <p class="text-lg text-base-content/68 leading-relaxed max-w-xl reveal-up anim-delay-2">
-                        Bring the app idea, website need, AI workflow, or computer issue. I will help you choose the right path and turn it into a working result.
-                    </p>
-                </div>
+<section class="page-hero">
+    <div class="container-page">
+        <div class="contact-layout">
+            <div class="reveal">
+                <p class="eyebrow">Contact</p>
+                <h1 class="h-display mt-5">
+                    Let's make the next step
+                    <span class="serif-accent text-primary">clear.</span>
+                </h1>
+                <p class="lead mt-5">
+                    Tell me what you're building, fixing, or trying to simplify. You'll get a practical reply — not a sales pitch.
+                </p>
 
-                <div class="glass-panel rounded-lg p-5 grid sm:grid-cols-3 gap-3 stagger-children">
-                    <div class="data-chip rounded-lg p-4">
-                        <p class="text-xs uppercase tracking-wider text-base-content/45">Response</p>
-                        <p class="font-bold text-primary">Fast</p>
+                <dl class="contact-facts">
+                    <div class="contact-fact">
+                        <dt>Based in</dt>
+                        <dd>Philippines</dd>
                     </div>
-                    <div class="data-chip rounded-lg p-4">
-                        <p class="text-xs uppercase tracking-wider text-base-content/45">Mode</p>
-                        <p class="font-bold text-secondary">Async</p>
+                    <div class="contact-fact">
+                        <dt>Local time</dt>
+                        <dd><span data-local-time>GMT+8</span></dd>
                     </div>
-                    <div class="data-chip rounded-lg p-4">
-                        <p class="text-xs uppercase tracking-wider text-base-content/45">Scope</p>
-                        <p class="font-bold text-accent">Useful</p>
+                    <div class="contact-fact">
+                        <dt>Response</dt>
+                        <dd>Within one business day</dd>
                     </div>
-                </div>
+                    <div class="contact-fact">
+                        <dt>Status</dt>
+                        <dd>
+                            <span class="contact-availability-dot" aria-hidden="true"></span>
+                            Open for select projects
+                        </dd>
+                    </div>
+                </dl>
+
+                <aside class="fact-panel mt-8">
+                    <p class="mono-label">Good to know</p>
+                    <p class="body-copy mt-3">
+                        A short note about the outcome you need is enough to start. If the scope is unclear, we'll figure it out together before anyone commits to a build.
+                    </p>
+                </aside>
             </div>
 
-            <div class="reveal-right anim-delay-2">
+            <div class="reveal delay-1">
                 {% if messages %}
-                <div class="space-y-3 mb-6">
+                <div class="mb-5 space-y-3">
                     {% for message in messages %}
-                    <div class="alert alert-{{ message.tags|default:'info' }}">{{ message }}</div>
+                    <div class="rounded-xl border border-base-content/10 bg-base-200/60 px-4 py-3 text-sm">
+                        {{ message }}
+                    </div>
                     {% endfor %}
                 </div>
                 {% endif %}

@@ -4,43 +4,98 @@
     hx-post="{% url 'portfolio:contact_submit' %}"
     hx-target="this"
     hx-swap="outerHTML"
-    class="glass-panel lift-card field-shell rounded-lg p-6 md:p-8"
+    hx-disabled-elt="find button[type='submit']"
+    class="form-card"
 >
     {% csrf_token %}
-    <div class="relative space-y-5">
-        <div class="flex items-center justify-between gap-4 pb-2">
-            <div>
-                <p class="text-sm text-primary font-semibold">Transmission channel</p>
-                <p class="text-xs text-base-content/45">Secure project signal</p>
-            </div>
-            <span class="badge badge-primary badge-outline">Open</span>
+    <div class="flex items-start justify-between gap-4 border-b border-base-content/10 pb-5">
+        <div>
+            <h2 class="h-card">Project brief</h2>
+            <p class="mt-1 text-sm text-base-content/50">A few details are enough to get started.</p>
+        </div>
+        <span class="status-pill">Open</span>
+    </div>
+
+    {% if errors %}
+    <div class="mt-5 rounded-xl border border-error/30 bg-error/10 px-4 py-3 text-sm text-error">
+        Please check the highlighted fields below.
+    </div>
+    {% endif %}
+
+    <div class="mt-6 grid gap-5 sm:grid-cols-2">
+        <div>
+            <label for="id_name" class="field-label">Name</label>
+            <input
+                id="id_name"
+                type="text"
+                name="name"
+                value="{{ name|default:'' }}"
+                class="field-input"
+                autocomplete="name"
+                placeholder="Your name"
+                required
+                aria-invalid="{% if errors.name %}true{% else %}false{% endif %}"
+                {% if errors.name %}aria-describedby="name-error"{% endif %}
+            >
+            {% if errors.name %}<p id="name-error" class="field-error">{{ errors.name }}</p>{% endif %}
         </div>
 
-        <label class="block space-y-2">
-            <span class="label-text">Name</span>
-            <input type="text" name="name" value="{{ name|default:'' }}" class="input input-bordered {% if errors.name %}input-error{% endif %}" required>
-            {% if errors.name %}<span class="label-text-alt text-error mt-1">{{ errors.name }}</span>{% endif %}
-        </label>
-
-        <label class="block space-y-2">
-            <span class="label-text">Email</span>
-            <input type="email" name="email" value="{{ email|default:'' }}" class="input input-bordered {% if errors.email %}input-error{% endif %}" required>
-            {% if errors.email %}<span class="label-text-alt text-error mt-1">{{ errors.email }}</span>{% endif %}
-        </label>
-
-        <label class="block space-y-2">
-            <span class="label-text">Subject</span>
-            <input type="text" name="subject" value="{{ subject|default:'' }}" class="input input-bordered">
-        </label>
-
-        <label class="block space-y-2">
-            <span class="label-text">Message</span>
-            <textarea name="message" class="textarea textarea-bordered min-h-36 {% if errors.message %}textarea-error{% endif %}" required>{{ message|default:'' }}</textarea>
-            {% if errors.message %}<span class="label-text-alt text-error mt-1">{{ errors.message }}</span>{% endif %}
-        </label>
-
-        <div class="flex justify-end pt-2">
-            <button type="submit" class="btn btn-primary shadow-lg shadow-primary/20">Send Message</button>
+        <div>
+            <label for="id_email" class="field-label">Email</label>
+            <input
+                id="id_email"
+                type="email"
+                name="email"
+                value="{{ email|default:'' }}"
+                class="field-input"
+                autocomplete="email"
+                placeholder="you@company.com"
+                required
+                aria-invalid="{% if errors.email %}true{% else %}false{% endif %}"
+                {% if errors.email %}aria-describedby="email-error"{% endif %}
+            >
+            {% if errors.email %}<p id="email-error" class="field-error">{{ errors.email }}</p>{% endif %}
         </div>
+    </div>
+
+    <div class="mt-5">
+        <label for="id_subject" class="field-label">
+            Subject
+            <span class="field-optional">Optional</span>
+        </label>
+        <input
+            id="id_subject"
+            type="text"
+            name="subject"
+            value="{{ subject|default:'' }}"
+            class="field-input"
+            placeholder="Web app, repair, AI workflow…"
+        >
+    </div>
+
+    <div class="mt-5">
+        <label for="id_message" class="field-label">Message</label>
+        <textarea
+            id="id_message"
+            name="message"
+            class="field-input"
+            placeholder="What are you trying to build or fix? Include any deadline or context that matters."
+            required
+            aria-invalid="{% if errors.message %}true{% else %}false{% endif %}"
+            {% if errors.message %}aria-describedby="message-error"{% endif %}
+        >{{ message|default:'' }}</textarea>
+        {% if errors.message %}<p id="message-error" class="field-error">{{ errors.message }}</p>{% endif %}
+    </div>
+
+    <div class="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <p class="form-note">Your details stay private. No newsletters, no spam.</p>
+        <button type="submit" class="btn btn-primary shrink-0">
+            <span class="btn-spinner" aria-hidden="true"></span>
+            Send message
+            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"></path>
+                <path d="m13 6 6 6-6 6"></path>
+            </svg>
+        </button>
     </div>
 </form>

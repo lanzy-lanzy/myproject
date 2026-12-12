@@ -20,6 +20,7 @@ def home(request):
         'projects': projects,
         'timeline_events': timeline_events,
         'services': services,
+        'project_count': Project.objects.count(),
     }
     return render(request, 'portfolio/home.html', context)
 
@@ -30,6 +31,7 @@ def projects(request):
     
     context = {
         'projects': all_projects,
+        'project_count': all_projects.count(),
     }
     return render(request, 'portfolio/projects.html', context)
 

@@ -1,57 +1,207 @@
 {% extends "portfolio/base.html" %}
 {% load static %}
 
-{% block title %}Projects | NightlyDev{% endblock %}
+{% block title %}Selected Work | NightlyDev{% endblock %}
+{% block page_id %}projects{% endblock %}
 
 {% block content %}
-<section class="section-wrap">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="mb-12 max-w-3xl">
-            <p class="eyebrow mb-3 reveal-up">Projects</p>
-            <h1 class="text-5xl md:text-7xl font-black leading-none text-balance reveal-up anim-delay-1">Selected technology work.</h1>
-            <p class="mt-5 text-lg text-base-content/65 leading-relaxed reveal-up anim-delay-2">A focused set of software builds, web systems, AI-assisted workflows, and technical support examples.</p>
+<section class="page-hero">
+    <div class="container-page">
+        <div class="grid items-end gap-8 lg:grid-cols-[1.15fr_0.85fr]">
+            <div>
+                <p class="eyebrow reveal">Selected work</p>
+                <h1 class="h-display mt-5 reveal delay-1">
+                    Systems built for<br>
+                    <span class="serif-accent text-primary">real operations.</span>
+                </h1>
+            </div>
+            <div class="reveal delay-2">
+                <p class="lead max-w-md">
+                    Web platforms, AI-assisted tools, and mobile systems — each shaped around a real workflow, a real constraint, and the people who use it every day.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section section-tight">
+    <div class="container-page">
+        <div class="filter-bar">
+            <label class="search-field">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="7"></circle>
+                    <path d="m20 20-3.5-3.5"></path>
+                </svg>
+                <span class="sr-only">Search projects</span>
+                <input
+                    type="search"
+                    class="search-input"
+                    placeholder="Search by name, stack, or problem…"
+                    data-project-search
+                    autocomplete="off"
+                >
+            </label>
+
+            <div class="filter-chips" role="group" aria-label="Filter projects by category">
+                <button type="button" class="filter-chip" data-filter="all" aria-pressed="true">All</button>
+                <button type="button" class="filter-chip" data-filter="web" aria-pressed="false">Web</button>
+                <button type="button" class="filter-chip" data-filter="ai" aria-pressed="false">AI &amp; vision</button>
+                <button type="button" class="filter-chip" data-filter="mobile" aria-pressed="false">Mobile</button>
+                <button type="button" class="filter-chip" data-filter="data" aria-pressed="false">Data &amp; tracking</button>
+            </div>
+
+            <p class="filter-count" data-project-count aria-live="polite">
+                Showing {{ projects|length }} project{{ projects|length|pluralize }}
+            </p>
         </div>
 
         {% if projects %}
-        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 stagger-children">
+        <div class="project-grid" data-project-grid>
             {% for project in projects %}
-            <article class="glass-panel lift-card rounded-lg overflow-hidden">
-                {% if project.image %}
-                <figure class="aspect-video">
-                    <img src="{% static 'media/' %}{{ project.image.name }}" alt="{{ project.title }}" class="h-full w-full object-cover">
-                </figure>
-                {% else %}
-                <div class="aspect-video relative overflow-hidden bg-base-200">
-                    <div class="neural-ring"></div>
-                    <div class="neural-ring"></div>
-                    <div class="signal-node"></div>
-                    <div class="neural-core"></div>
+            <article
+                class="project-card reveal"
+                data-project-card
+                data-tech="{{ project.tech_stack|join:' ' }}"
+            >
+                <div class="project-media">
+                    {% if project.image %}
+                    <img
+                        src="{% static 'media/' %}{{ project.image.name }}"
+                        alt="Interface preview for {{ project.title }}"
+                        loading="lazy"
+                        decoding="async"
+                    >
+                    {% else %}
+                    <span class="project-placeholder">Project preview</span>
+                    {% endif %}
                 </div>
-                {% endif %}
-                <div class="card-body relative">
-                    <div class="flex items-start justify-between gap-3">
-                        <h2 class="card-title">{{ project.title }}</h2>
-                        <span class="badge {{ project.get_status_display_class }}">{{ project.get_status_display }}</span>
+                <div class="project-body">
+                    <div class="project-meta">
+                        <span>Project {{ forloop.counter|stringformat:"02d" }}</span>
+                        <span class="project-status">{{ project.get_status_display }}</span>
                     </div>
-                    <p class="text-base-content/60">{{ project.short_description }}</p>
+                    <h2 class="project-title">{{ project.title }}</h2>
+                    <p class="project-description">{{ project.short_description }}</p>
                     {% if project.tech_stack %}
-                    <div class="flex flex-wrap gap-2 pt-2">
-                        {% for tech in project.tech_stack %}
-                        <span class="badge badge-ghost">{{ tech }}</span>
+                    <div class="project-tags">
+                        {% for tech in project.tech_stack|slice:":4" %}
+                        <span class="project-tag">{{ tech }}</span>
                         {% endfor %}
                     </div>
                     {% endif %}
-                    <div class="card-actions justify-end pt-3">
-                        {% if project.live_url %}<a href="{{ project.live_url }}" class="btn btn-sm btn-primary" target="_blank" rel="noopener">View</a>{% endif %}
-                        {% if project.repo_url %}<a href="{{ project.repo_url }}" class="btn btn-sm btn-outline" target="_blank" rel="noopener">Code</a>{% endif %}
+                    {% if project.live_url or project.repo_url %}
+                    <div class="project-footer">
+                        {% if project.live_url %}
+                        <a href="{{ project.live_url }}" class="link-arrow" target="_blank" rel="noopener">
+                            View project
+                            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M7 7h10v10"></path>
+                                <path d="M7 17 17 7"></path>
+                            </svg>
+                        </a>
+                        {% endif %}
+                        {% if project.repo_url %}
+                        <a href="{{ project.repo_url }}" class="link-arrow" target="_blank" rel="noopener">Source code</a>
+                        {% endif %}
                     </div>
+                    {% endif %}
                 </div>
             </article>
             {% endfor %}
         </div>
+
+        <div class="empty-state mt-8" data-project-empty hidden>
+            <p class="h-card">No projects match that search.</p>
+            <p class="body-copy mt-2">Try a different keyword or reset the filters.</p>
+            <button type="button" class="btn btn-outline btn-sm mt-6" data-clear-filters>Reset filters</button>
+        </div>
         {% else %}
-        <div class="glass-panel rounded-lg p-6 text-base-content/65">No projects have been added yet.</div>
+        <div class="empty-state">
+            <p class="h-card">No projects have been added yet.</p>
+            <p class="body-copy mt-2">Check back soon for recent builds and case studies.</p>
+        </div>
         {% endif %}
     </div>
 </section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+(function () {
+    var searchInput = document.querySelector('[data-project-search]');
+    var grid = document.querySelector('[data-project-grid]');
+    if (!grid) return;
+
+    var cards = Array.prototype.slice.call(grid.querySelectorAll('[data-project-card]'));
+    var chips = Array.prototype.slice.call(document.querySelectorAll('[data-filter]'));
+    var countLabel = document.querySelector('[data-project-count]');
+    var emptyState = document.querySelector('[data-project-empty]');
+    var resetButton = document.querySelector('[data-clear-filters]');
+    var activeFilter = 'all';
+
+    var groups = {
+        web: ['django', 'htmx', 'tailwind', 'sqlite', 'workflow', 'inventory', 'pos', 'sales', 'payments', 'delivery', 'reservations', 'reports', 'documents', 'records', 'search', 'supply', 'planning'],
+        ai: ['ai', 'computer vision', 'machine learning', 'detection', 'forecasting', 'matching', 'biometrics'],
+        mobile: ['android', 'mobile', 'offline'],
+        data: ['analytics', 'gis', 'gps', 'maps', 'tracking', 'dashboard', 'qr', 'visualization']
+    };
+
+    function applyFilters() {
+        var query = (searchInput ? searchInput.value : '').trim().toLowerCase();
+        var shown = 0;
+
+        cards.forEach(function (card) {
+            var tech = (card.getAttribute('data-tech') || '').toLowerCase();
+            var matchesGroup = activeFilter === 'all'
+                || (groups[activeFilter] || []).some(function (keyword) {
+                    return tech.indexOf(keyword) !== -1;
+                });
+            var matchesSearch = !query || card.textContent.toLowerCase().indexOf(query) !== -1;
+            var visible = matchesGroup && matchesSearch;
+            card.hidden = !visible;
+            if (visible) shown += 1;
+        });
+
+        if (countLabel) {
+            countLabel.textContent = 'Showing ' + shown + ' of ' + cards.length + ' project' + (cards.length === 1 ? '' : 's');
+        }
+        if (emptyState) {
+            emptyState.hidden = shown !== 0;
+        }
+        if (grid) {
+            grid.hidden = shown === 0;
+        }
+    }
+
+    chips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+            activeFilter = chip.getAttribute('data-filter') || 'all';
+            chips.forEach(function (other) {
+                other.setAttribute('aria-pressed', String(other === chip));
+            });
+            applyFilters();
+        });
+    });
+
+    if (searchInput) {
+        searchInput.addEventListener('input', applyFilters);
+    }
+
+    if (resetButton) {
+        resetButton.addEventListener('click', function () {
+            activeFilter = 'all';
+            chips.forEach(function (chip) {
+                chip.setAttribute('aria-pressed', String(chip.getAttribute('data-filter') === 'all'));
+            });
+            if (searchInput) {
+                searchInput.value = '';
+            }
+            applyFilters();
+            if (searchInput) searchInput.focus();
+        });
+    }
+
+    applyFilters();
+})();
+</script>
 {% endblock %}

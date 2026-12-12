@@ -6,105 +6,180 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="NightlyDev provides mobile development, web development, AI-assisted development, and computer or laptop repair services.">
+    <meta name="theme-color" content="#faf9f5">
     <title>{% block title %}NightlyDev{% endblock %}</title>
-    
+
+    <script>
+    (function () {
+        var root = document.documentElement;
+        root.classList.add('js');
+        try {
+            var saved = localStorage.getItem('nightly-theme');
+            var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+            var theme = saved === 'nightly-dark' || saved === 'nightly-light'
+                ? saved
+                : (prefersDark ? 'nightly-dark' : 'nightly-light');
+            root.setAttribute('data-theme', theme);
+        } catch (error) {
+            root.setAttribute('data-theme', 'nightly-light');
+        }
+    })();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Sora:wght@300..800&display=swap" rel="stylesheet">
+
     <!-- Favicons -->
     <link rel="icon" type="image/svg+xml" href="{% static 'portfolio/img/favicon/favicon.svg' %}">
     <link rel="icon" type="image/png" sizes="192x192" href="{% static 'portfolio/img/favicon/favicon-192x192.png' %}">
     <link rel="icon" type="image/png" sizes="512x512" href="{% static 'portfolio/img/favicon/favicon-512x512.png' %}">
     <link rel="apple-touch-icon" href="{% static 'portfolio/img/favicon/apple-touch-icon.png' %}">
-    
+
     <!-- HTMX -->
     <script src="https://unpkg.com/htmx.org@2.0.0" defer></script>
-    
+
     <link rel="stylesheet" href="{% static 'css/output.css' %}">
     {% labb_theme_val as theme %}
-    <c-lb.m.dependencies noGlobalCSS setThemeEndpoint="{% url 'portfolio:set_theme' %}" alpine />
+    <c-lb.m.dependencies noGlobalCSS alpine />
 </head>
-<body class="page-shell min-h-screen bg-base-100 antialiased">
-    {% csrf_token %}
+<body id="top" class="site-shell antialiased" data-page="{% block page_id %}home{% endblock %}">
+    <a class="skip-link" href="#content">Skip to content</a>
 
-    <div class="ambient-field" aria-hidden="true">
-        <span class="ambient-orbit ambient-orbit-a"></span>
-        <span class="ambient-orbit ambient-orbit-b"></span>
-        <span class="ambient-orbit ambient-orbit-c"></span>
-        <span class="ambient-shard ambient-shard-a"></span>
-        <span class="ambient-shard ambient-shard-b"></span>
-        <span class="ambient-shard ambient-shard-c"></span>
-    </div>
-    
-    <!-- Navigation -->
     {% include "portfolio/includes/navbar.html" %}
-    
-    <!-- Main Content -->
-    <main class="relative z-[1]">
+
+    <main id="content">
         {% block content %}{% endblock %}
     </main>
-    
-    <!-- Footer -->
-    {% include "portfolio/includes/footer.html" %}
-    
-    <!-- Theme Switcher Script -->
-    <script>
-    document.addEventListener('DOMContentLoaded', function() {
-        const themeInputs = document.querySelectorAll('input[name="theme-dropdown"].theme-controller');
-        const themeChoices = document.querySelectorAll('[data-theme-choice]');
-        const savedTheme = localStorage.getItem('portfolio-theme');
 
-        function applyTheme(value) {
-            if (value) {
-                document.documentElement.setAttribute('data-theme', value);
-                localStorage.setItem('portfolio-theme', value);
-            } else {
-                document.documentElement.removeAttribute('data-theme');
-                localStorage.removeItem('portfolio-theme');
+    {% include "portfolio/includes/footer.html" %}
+
+    <script>
+    (function () {
+        var root = document.documentElement;
+        var header = document.querySelector('[data-site-header]');
+        var progress = document.querySelector('[data-scroll-progress]');
+        var themeToggle = document.querySelector('[data-theme-toggle]');
+        var themeColor = document.querySelector('meta[name="theme-color"]');
+
+        function setTheme(theme, persist) {
+            root.setAttribute('data-theme', theme);
+            if (persist) {
+                try {
+                    localStorage.setItem('nightly-theme', theme);
+                } catch (error) {
+                    /* Storage can be unavailable in private mode. */
+                }
+            }
+            if (themeToggle) {
+                var isDark = theme === 'nightly-dark';
+                themeToggle.setAttribute('aria-pressed', String(isDark));
+                themeToggle.setAttribute('aria-label', isDark ? 'Switch to light theme' : 'Switch to dark theme');
+            }
+            if (themeColor) {
+                themeColor.setAttribute('content', theme === 'nightly-dark' ? '#0b1311' : '#faf9f5');
+            }
+            document.dispatchEvent(new CustomEvent('nightly:themechange', { detail: { theme: theme } }));
+        }
+
+        if (themeToggle) {
+            setTheme(root.getAttribute('data-theme') === 'nightly-dark' ? 'nightly-dark' : 'nightly-light', false);
+            themeToggle.addEventListener('click', function () {
+                var next = root.getAttribute('data-theme') === 'nightly-dark' ? 'nightly-light' : 'nightly-dark';
+                setTheme(next, true);
+            });
+        }
+
+        function updateScrollState() {
+            var scrollTop = window.scrollY || window.pageYOffset;
+            if (header) {
+                header.classList.toggle('is-scrolled', scrollTop > 8);
+            }
+            if (progress) {
+                var scrollable = document.documentElement.scrollHeight - window.innerHeight;
+                var ratio = scrollable > 0 ? Math.min(scrollTop / scrollable, 1) : 0;
+                root.style.setProperty('--scroll-progress', ratio.toFixed(4));
             }
         }
-        
-        function updateActiveState() {
-            themeInputs.forEach(function(input) {
-                if (input.checked) {
-                    input.classList.add('btn-active');
-                } else {
-                    input.classList.remove('btn-active');
-                }
-            });
 
-            const activeTheme = document.documentElement.getAttribute('data-theme') || '';
-            themeChoices.forEach(function(choice) {
-                if (choice.dataset.themeChoice === activeTheme) {
-                    choice.classList.add('active');
-                } else {
-                    choice.classList.remove('active');
-                }
-            });
-        }
+        updateScrollState();
+        window.addEventListener('scroll', updateScrollState, { passive: true });
+        window.addEventListener('resize', updateScrollState, { passive: true });
 
-        if (savedTheme !== null) {
-            applyTheme(savedTheme);
-        }
-        
-        updateActiveState();
-
-        themeChoices.forEach(function(choice) {
-            choice.addEventListener('click', function(event) {
-                event.preventDefault();
-                applyTheme(this.dataset.themeChoice || '');
-                updateActiveState();
-            });
-        });
-        
-        themeInputs.forEach(function(input) {
-            input.addEventListener('change', function() {
-                themeInputs.forEach(function(btn) {
-                    btn.classList.remove('btn-active');
+        var revealTargets = document.querySelectorAll('.reveal, .reveal-right');
+        if (revealTargets.length) {
+            if ('IntersectionObserver' in window) {
+                var revealObserver = new IntersectionObserver(function (entries) {
+                    entries.forEach(function (entry) {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('is-visible');
+                            revealObserver.unobserve(entry.target);
+                        }
+                    });
+                }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+                revealTargets.forEach(function (target) {
+                    revealObserver.observe(target);
                 });
-                this.classList.add('btn-active');
-            });
-        });
-    });
+            } else {
+                revealTargets.forEach(function (target) {
+                    target.classList.add('is-visible');
+                });
+            }
+        }
+
+        var sectionLinks = Array.prototype.slice.call(
+            document.querySelectorAll('[data-nav-section]')
+        );
+        var sectionPairs = sectionLinks
+            .map(function (link) {
+                var section = document.getElementById(link.getAttribute('data-nav-section'));
+                return section ? { link: link, section: section } : null;
+            })
+            .filter(Boolean);
+
+        if (sectionPairs.length) {
+            var updateActiveNav = function () {
+                var marker = window.innerHeight * 0.34;
+                var current = null;
+                sectionPairs.forEach(function (pair) {
+                    if (pair.section.getBoundingClientRect().top <= marker) {
+                        current = pair.link;
+                    }
+                });
+                sectionLinks.forEach(function (link) {
+                    link.classList.toggle('is-active', link === current);
+                });
+            };
+            updateActiveNav();
+            window.addEventListener('scroll', updateActiveNav, { passive: true });
+            window.addEventListener('resize', updateActiveNav, { passive: true });
+        }
+
+        var clocks = document.querySelectorAll('[data-local-time]');
+        if (clocks.length) {
+            var timeFormatter = null;
+            try {
+                timeFormatter = new Intl.DateTimeFormat('en-PH', {
+                    timeZone: 'Asia/Manila',
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    hour12: true
+                });
+            } catch (error) {
+                timeFormatter = null;
+            }
+            var updateClocks = function () {
+                var label = timeFormatter ? timeFormatter.format(new Date()) + ' PHT' : 'GMT+8';
+                clocks.forEach(function (clock) {
+                    clock.textContent = label;
+                });
+            };
+            updateClocks();
+            window.setInterval(updateClocks, 30000);
+        }
+    })();
     </script>
-    
+
     {% block extra_js %}{% endblock %}
 </body>
 </html>

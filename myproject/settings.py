@@ -156,5 +156,5 @@ MEDIA_ROOT = BASE_DIR / "media"
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 LABB_SETTINGS = {
-    "DEFAULT_THEME": "cyber-signal",
+    "DEFAULT_THEME": "nightly-light",
 }
