@@ -36,7 +36,11 @@
     <link rel="icon" type="image/png" sizes="512x512" href="{% static 'portfolio/img/favicon/favicon-512x512.png' %}">
     <link rel="apple-touch-icon" href="{% static 'portfolio/img/favicon/apple-touch-icon.png' %}">
 
-    <!-- HTMX -->
+    <!-- Unpoly for progressive enhancement (smooth page swaps & modals) -->
+    <link rel="stylesheet" href="https://unpkg.com/unpoly@3.10.2/unpoly.min.css">
+    <script src="https://unpkg.com/unpoly@3.10.2/unpoly.min.js" defer></script>
+
+    <!-- HTMX (kept for contact form partial swaps) -->
     <script src="https://unpkg.com/htmx.org@2.0.0" defer></script>
 
     <link rel="stylesheet" href="{% static 'css/output.css' %}">
@@ -48,7 +52,7 @@
 
     {% include "portfolio/includes/navbar.html" %}
 
-    <main id="content">
+    <main id="content" up-main>
         {% block content %}{% endblock %}
     </main>
 

@@ -5,20 +5,48 @@
 {% block page_id %}projects{% endblock %}
 
 {% block content %}
+<div
+    x-data="{
+        query: '',
+        filter: 'all',
+        preview: null,
+        groups: {
+            web: ['django', 'python', 'tailwind', 'workflow', 'inventory', 'sales', 'reports', 'accounting', 'appointments', 'vercel'],
+            ai: ['ai', 'yolov11s', 'tflite', 'gemini', 'forecasting', 'vision'],
+            mobile: ['kotlin', 'android', 'compose', 'camerax', 'room', 'multiplatform'],
+            data: ['analytics', 'qr', 'firebase', 'tracking', 'postgresql', 'sqlite']
+        },
+        matches(title, desc, techStr) {
+            const q = this.query.trim().toLowerCase();
+            const haystack = (title + ' ' + desc + ' ' + techStr).toLowerCase();
+            const techLower = techStr.toLowerCase();
+            const matchesGroup = this.filter === 'all' || (this.groups[this.filter] || []).some(k => techLower.includes(k));
+            const matchesQuery = !q || haystack.includes(q);
+            return matchesGroup && matchesQuery;
+        }
+    }"
+>
 <section class="page-hero">
     <div class="container-page">
         <div class="grid items-end gap-8 lg:grid-cols-[1.15fr_0.85fr]">
             <div>
-                <p class="eyebrow reveal">Selected work</p>
+                <p class="eyebrow reveal">Published work</p>
                 <h1 class="h-display mt-5 reveal delay-1">
-                    Systems built for<br>
+                    Real systems shipped for<br>
                     <span class="serif-accent text-primary">real operations.</span>
                 </h1>
             </div>
-            <div class="reveal delay-2">
+            <div class="reveal delay-2 space-y-4">
                 <p class="lead max-w-md">
-                    Web platforms, AI-assisted tools, and mobile systems — each shaped around a real workflow, a real constraint, and the people who use it every day.
+                    Every project below is a real published repository with verified screenshots — spanning Android AI apps, Django web platforms, and LGU operational tools.
                 </p>
+                <a href="https://github.com/lanzy-lanzy" target="_blank" rel="noopener" class="link-arrow">
+                    Browse all repositories on GitHub (@lanzy-lanzy)
+                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M7 7h10v10"></path>
+                        <path d="M7 17 17 7"></path>
+                    </svg>
+                </a>
             </div>
         </div>
     </div>
@@ -37,43 +65,59 @@
                     type="search"
                     class="search-input"
                     placeholder="Search by name, stack, or problem…"
-                    data-project-search
+                    x-model="query"
                     autocomplete="off"
                 >
             </label>
 
             <div class="filter-chips" role="group" aria-label="Filter projects by category">
-                <button type="button" class="filter-chip" data-filter="all" aria-pressed="true">All</button>
-                <button type="button" class="filter-chip" data-filter="web" aria-pressed="false">Web</button>
-                <button type="button" class="filter-chip" data-filter="ai" aria-pressed="false">AI &amp; vision</button>
-                <button type="button" class="filter-chip" data-filter="mobile" aria-pressed="false">Mobile</button>
-                <button type="button" class="filter-chip" data-filter="data" aria-pressed="false">Data &amp; tracking</button>
+                <button type="button" class="filter-chip" @click="filter = 'all'" :aria-pressed="String(filter === 'all')">All</button>
+                <button type="button" class="filter-chip" @click="filter = 'web'" :aria-pressed="String(filter === 'web')">Web</button>
+                <button type="button" class="filter-chip" @click="filter = 'ai'" :aria-pressed="String(filter === 'ai')">AI &amp; Vision</button>
+                <button type="button" class="filter-chip" @click="filter = 'mobile'" :aria-pressed="String(filter === 'mobile')">Mobile</button>
+                <button type="button" class="filter-chip" @click="filter = 'data'" :aria-pressed="String(filter === 'data')">QR &amp; Analytics</button>
             </div>
 
-            <p class="filter-count" data-project-count aria-live="polite">
-                Showing {{ projects|length }} project{{ projects|length|pluralize }}
+            <p class="filter-count" aria-live="polite">
+                {{ projects|length }} published project{{ projects|length|pluralize }}
             </p>
         </div>
 
         {% if projects %}
-        <div class="project-grid" data-project-grid>
+        <div class="project-grid">
             {% for project in projects %}
             <article
-                class="project-card reveal"
-                data-project-card
-                data-tech="{{ project.tech_stack|join:' ' }}"
+                class="project-card group reveal"
+                x-show="matches('{{ project.title|escapejs }}', '{{ project.short_description|escapejs }}', '{{ project.tech_stack|join:' '|escapejs }}')"
+                x-transition.opacity.duration.200ms
             >
-                <div class="project-media">
+                <div
+                    class="project-media relative cursor-pointer overflow-hidden"
+                    @click="preview = {
+                        title: '{{ project.title|escapejs }}',
+                        description: '{{ project.description|default:project.short_description|escapejs }}',
+                        image: '{% static 'media/' %}{{ project.image.name }}',
+                        status: '{{ project.get_status_display|escapejs }}',
+                        liveUrl: '{{ project.live_url|escapejs }}',
+                        repoUrl: '{{ project.repo_url|escapejs }}',
+                        tech: [{% for t in project.tech_stack %}'{{ t|escapejs }}'{% if not forloop.last %},{% endif %}{% endfor %}]
+                    }"
+                >
                     {% if project.image %}
                     <img
                         src="{% static 'media/' %}{{ project.image.name }}"
-                        alt="Interface preview for {{ project.title }}"
+                        alt="Real interface screenshot for {{ project.title }}"
                         loading="lazy"
                         decoding="async"
+                        class="transition-transform duration-500 group-hover:scale-[1.03]"
                     >
                     {% else %}
                     <span class="project-placeholder">Project preview</span>
                     {% endif %}
+
+                    <span class="pointer-events-none absolute bottom-3 right-3 rounded-full bg-black/65 px-3 py-1 text-[11px] font-medium text-white opacity-0 transition-opacity duration-200 group-hover:opacity-100 backdrop-blur-xs">
+                        Quick preview ↗
+                    </span>
                 </div>
                 <div class="project-body">
                     <div class="project-meta">
@@ -89,11 +133,10 @@
                         {% endfor %}
                     </div>
                     {% endif %}
-                    {% if project.live_url or project.repo_url %}
-                    <div class="project-footer">
+                    <div class="project-footer flex flex-wrap items-center gap-4">
                         {% if project.live_url %}
-                        <a href="{{ project.live_url }}" class="link-arrow" target="_blank" rel="noopener">
-                            View project
+                        <a href="{{ project.live_url }}" class="link-arrow text-primary font-semibold" target="_blank" rel="noopener">
+                            Live Demo
                             <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                 <path d="M7 7h10v10"></path>
                                 <path d="M7 17 17 7"></path>
@@ -101,19 +144,33 @@
                         </a>
                         {% endif %}
                         {% if project.repo_url %}
-                        <a href="{{ project.repo_url }}" class="link-arrow" target="_blank" rel="noopener">Source code</a>
+                        <a href="{{ project.repo_url }}" class="link-arrow" target="_blank" rel="noopener">
+                            GitHub Repo
+                            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M7 7h10v10"></path>
+                                <path d="M7 17 17 7"></path>
+                            </svg>
+                        </a>
                         {% endif %}
+                        <button
+                            type="button"
+                            class="ml-auto text-xs font-medium text-base-content/60 hover:text-primary transition cursor-pointer"
+                            @click="preview = {
+                                title: '{{ project.title|escapejs }}',
+                                description: '{{ project.description|default:project.short_description|escapejs }}',
+                                image: '{% static 'media/' %}{{ project.image.name }}',
+                                status: '{{ project.get_status_display|escapejs }}',
+                                liveUrl: '{{ project.live_url|escapejs }}',
+                                repoUrl: '{{ project.repo_url|escapejs }}',
+                                tech: [{% for t in project.tech_stack %}'{{ t|escapejs }}'{% if not forloop.last %},{% endif %}{% endfor %}]
+                            }"
+                        >
+                            Details
+                        </button>
                     </div>
-                    {% endif %}
                 </div>
             </article>
             {% endfor %}
-        </div>
-
-        <div class="empty-state mt-8" data-project-empty hidden>
-            <p class="h-card">No projects match that search.</p>
-            <p class="body-copy mt-2">Try a different keyword or reset the filters.</p>
-            <button type="button" class="btn btn-outline btn-sm mt-6" data-clear-filters>Reset filters</button>
         </div>
         {% else %}
         <div class="empty-state">
@@ -123,85 +180,7 @@
         {% endif %}
     </div>
 </section>
-{% endblock %}
 
-{% block extra_js %}
-<script>
-(function () {
-    var searchInput = document.querySelector('[data-project-search]');
-    var grid = document.querySelector('[data-project-grid]');
-    if (!grid) return;
-
-    var cards = Array.prototype.slice.call(grid.querySelectorAll('[data-project-card]'));
-    var chips = Array.prototype.slice.call(document.querySelectorAll('[data-filter]'));
-    var countLabel = document.querySelector('[data-project-count]');
-    var emptyState = document.querySelector('[data-project-empty]');
-    var resetButton = document.querySelector('[data-clear-filters]');
-    var activeFilter = 'all';
-
-    var groups = {
-        web: ['django', 'htmx', 'tailwind', 'sqlite', 'workflow', 'inventory', 'pos', 'sales', 'payments', 'delivery', 'reservations', 'reports', 'documents', 'records', 'search', 'supply', 'planning'],
-        ai: ['ai', 'computer vision', 'machine learning', 'detection', 'forecasting', 'matching', 'biometrics'],
-        mobile: ['android', 'mobile', 'offline'],
-        data: ['analytics', 'gis', 'gps', 'maps', 'tracking', 'dashboard', 'qr', 'visualization']
-    };
-
-    function applyFilters() {
-        var query = (searchInput ? searchInput.value : '').trim().toLowerCase();
-        var shown = 0;
-
-        cards.forEach(function (card) {
-            var tech = (card.getAttribute('data-tech') || '').toLowerCase();
-            var matchesGroup = activeFilter === 'all'
-                || (groups[activeFilter] || []).some(function (keyword) {
-                    return tech.indexOf(keyword) !== -1;
-                });
-            var matchesSearch = !query || card.textContent.toLowerCase().indexOf(query) !== -1;
-            var visible = matchesGroup && matchesSearch;
-            card.hidden = !visible;
-            if (visible) shown += 1;
-        });
-
-        if (countLabel) {
-            countLabel.textContent = 'Showing ' + shown + ' of ' + cards.length + ' project' + (cards.length === 1 ? '' : 's');
-        }
-        if (emptyState) {
-            emptyState.hidden = shown !== 0;
-        }
-        if (grid) {
-            grid.hidden = shown === 0;
-        }
-    }
-
-    chips.forEach(function (chip) {
-        chip.addEventListener('click', function () {
-            activeFilter = chip.getAttribute('data-filter') || 'all';
-            chips.forEach(function (other) {
-                other.setAttribute('aria-pressed', String(other === chip));
-            });
-            applyFilters();
-        });
-    });
-
-    if (searchInput) {
-        searchInput.addEventListener('input', applyFilters);
-    }
-
-    if (resetButton) {
-        resetButton.addEventListener('click', function () {
-            activeFilter = 'all';
-            chips.forEach(function (chip) {
-                chip.setAttribute('aria-pressed', String(chip.getAttribute('data-filter') === 'all'));
-            });
-            if (searchInput) {
-                searchInput.value = '';
-            }
-            applyFilters();
-            if (searchInput) searchInput.focus();
-        });
-    }
-
-    applyFilters();
-})();
-</script>
+{% include "portfolio/partials/project_modal.html" %}
+</div>
 {% endblock %}

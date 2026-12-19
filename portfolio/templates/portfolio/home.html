@@ -24,18 +24,25 @@
                 </p>
 
                 <div class="hero-actions reveal delay-3">
-                    <a href="{% url 'portfolio:contact' %}" class="btn btn-primary">
+                    <a href="{% url 'portfolio:contact' %}" up-follow class="btn btn-primary">
                         Start a project
                         <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <path d="M7 7h10v10"></path>
                             <path d="M7 17 17 7"></path>
                         </svg>
                     </a>
-                    <a href="{% url 'portfolio:projects' %}" class="link-arrow">
-                        View selected work
+                    <a href="{% url 'portfolio:projects' %}" up-follow class="link-arrow">
+                        View published work
                         <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <path d="M5 12h14"></path>
                             <path d="m13 6 6 6-6 6"></path>
+                        </svg>
+                    </a>
+                    <a href="https://github.com/lanzy-lanzy" target="_blank" rel="noopener" class="link-arrow">
+                        GitHub
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M7 7h10v10"></path>
+                            <path d="M7 17 17 7"></path>
                         </svg>
                     </a>
                 </div>
@@ -85,7 +92,7 @@
                     </span>
                     <span>
                         <span class="hero-note-kicker">Current stack</span>
-                        <span class="hero-note-text">Django · HTMX · Tailwind</span>
+                        <span class="hero-note-text">Django · Alpine.js · Kotlin · AI</span>
                     </span>
                 </div>
             </div>
@@ -297,19 +304,19 @@
     </div>
 </section>
 
-<section id="work" class="section">
+<section id="work" class="section" x-data="{ preview: null }">
     <div class="container-page">
         <div class="section-head">
             <div>
-                <p class="eyebrow reveal">Selected work</p>
-                <h2 class="h-section mt-4 reveal delay-1">Systems built for real operations.</h2>
+                <p class="eyebrow reveal">Published work</p>
+                <h2 class="h-section mt-4 reveal delay-1">Real systems built for real operations.</h2>
             </div>
             <div class="reveal delay-2">
                 <p class="section-intro">
-                    A selection of web platforms, AI tools, and mobile systems designed around real users and real constraints.
+                    Published Android AI apps, Django web platforms, and LGU tools — with real screenshots and public GitHub repositories.
                 </p>
-                <a href="{% url 'portfolio:projects' %}" class="link-arrow mt-4">
-                    All {% if project_count %}{{ project_count }}{% endif %} projects
+                <a href="{% url 'portfolio:projects' %}" up-follow class="link-arrow mt-4">
+                    All {% if project_count %}{{ project_count }}{% endif %} published projects
                     <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M5 12h14"></path>
                         <path d="m13 6 6 6-6 6"></path>
@@ -320,19 +327,34 @@
 
         {% if projects %}
         <div class="work-grid">
-            {% for project in projects|slice:":4" %}
-            <article class="project-card reveal" style="--reveal-delay: {% widthratio forloop.counter0 1 70 %}ms">
-                <div class="project-media">
+            {% for project in projects|slice:":6" %}
+            <article class="project-card group reveal" style="--reveal-delay: {% widthratio forloop.counter0 1 70 %}ms">
+                <div
+                    class="project-media relative cursor-pointer overflow-hidden"
+                    @click="preview = {
+                        title: '{{ project.title|escapejs }}',
+                        description: '{{ project.description|default:project.short_description|escapejs }}',
+                        image: '{% static 'media/' %}{{ project.image.name }}',
+                        status: '{{ project.get_status_display|escapejs }}',
+                        liveUrl: '{{ project.live_url|escapejs }}',
+                        repoUrl: '{{ project.repo_url|escapejs }}',
+                        tech: [{% for t in project.tech_stack %}'{{ t|escapejs }}'{% if not forloop.last %},{% endif %}{% endfor %}]
+                    }"
+                >
                     {% if project.image %}
                     <img
                         src="{% static 'media/' %}{{ project.image.name }}"
-                        alt="Interface preview for {{ project.title }}"
+                        alt="Real interface screenshot for {{ project.title }}"
                         loading="lazy"
                         decoding="async"
+                        class="transition-transform duration-500 group-hover:scale-[1.03]"
                     >
                     {% else %}
                     <span class="project-placeholder">Project preview</span>
                     {% endif %}
+                    <span class="pointer-events-none absolute bottom-3 right-3 rounded-full bg-black/65 px-3 py-1 text-[11px] font-medium text-white opacity-0 transition-opacity duration-200 group-hover:opacity-100 backdrop-blur-xs">
+                        Quick preview ↗
+                    </span>
                 </div>
                 <div class="project-body">
                     <div class="project-meta">
@@ -343,21 +365,46 @@
                     <p class="project-description">{{ project.short_description }}</p>
                     {% if project.tech_stack %}
                     <div class="project-tags">
-                        {% for tech in project.tech_stack|slice:":3" %}
+                        {% for tech in project.tech_stack|slice:":4" %}
                         <span class="project-tag">{{ tech }}</span>
                         {% endfor %}
                     </div>
                     {% endif %}
-                    {% if project.live_url or project.repo_url %}
-                    <div class="project-footer">
+                    <div class="project-footer flex flex-wrap items-center gap-4">
                         {% if project.live_url %}
-                        <a href="{{ project.live_url }}" class="link-arrow" target="_blank" rel="noopener">View project</a>
+                        <a href="{{ project.live_url }}" class="link-arrow text-primary font-semibold" target="_blank" rel="noopener">
+                            Live Demo
+                            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M7 7h10v10"></path>
+                                <path d="M7 17 17 7"></path>
+                            </svg>
+                        </a>
                         {% endif %}
                         {% if project.repo_url %}
-                        <a href="{{ project.repo_url }}" class="link-arrow" target="_blank" rel="noopener">Source code</a>
+                        <a href="{{ project.repo_url }}" class="link-arrow" target="_blank" rel="noopener">
+                            GitHub Repo
+                            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M7 7h10v10"></path>
+                                <path d="M7 17 17 7"></path>
+                            </svg>
+                        </a>
                         {% endif %}
+                        <button
+                            type="button"
+                            class="ml-auto text-xs font-medium text-base-content/60 hover:text-primary transition cursor-pointer"
+                            @click="preview = {
+                                title: '{{ project.title|escapejs }}',
+                                description: '{{ project.description|default:project.short_description|escapejs }}',
+                                image: '{% static 'media/' %}{{ project.image.name }}',
+                                status: '{{ project.get_status_display|escapejs }}',
+                                liveUrl: '{{ project.live_url|escapejs }}',
+                                repoUrl: '{{ project.repo_url|escapejs }}',
+                                tech: [{% for t in project.tech_stack %}'{{ t|escapejs }}'{% if not forloop.last %},{% endif %}{% endfor %}]
+                            }"
+                        >
+                            Details
+                        </button>
                     </div>
-                    {% endif %}
                 </div>
             </article>
             {% endfor %}
@@ -369,6 +416,7 @@
         </div>
         {% endif %}
     </div>
+    {% include "portfolio/partials/project_modal.html" %}
 </section>
 
 <section id="process" class="section">

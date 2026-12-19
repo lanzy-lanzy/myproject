@@ -6,150 +6,124 @@ from portfolio.models import Project
 
 PROJECTS = [
     {
-        "title": "JobHub - Job Posting & Application System",
-        "short": "A hiring workflow platform for job posts, applicant screening, interview tracking, and application status management.",
-        "tech": ["Django", "HTMX", "Tailwind", "SQLite"],
-        "status": "completed",
-        "image": "projects/jobhub-job-posting-application-system.png",
+        "title": "TomatoScan — AI Tomato Leaf Disease Detection",
+        "short": "Offline-first Android app using a custom-trained YOLOv11s TFLite model (99.83% mAP) and Gemini AI for real-time tomato leaf disease diagnosis, treatment guidance, and scan analytics.",
+        "description": (
+            "Built with Kotlin, Jetpack Compose, CameraX, LiteRT (TensorFlow Lite), and Room DB. "
+            "Detects 6 tomato leaf classes (Bacterial Spot, Early Blight, Late Blight, Septoria Leaf Spot, "
+            "Tomato Mosaic Virus, and Healthy) completely offline with 99.83% mAP@50-95 accuracy, "
+            "paired with a liquid-glass UI, live viewfinder torch/focus controls, and structured treatment plans."
+        ),
+        "tech": ["Kotlin", "Jetpack Compose", "YOLOv11s TFLite", "CameraX", "Gemini AI", "Room DB"],
+        "status": "maintained",
+        "image": "projects/tomatoscan-real.png",
+        "live_url": "",
+        "repo_url": "https://github.com/lanzy-lanzy/TomatoScan",
+        "is_featured": True,
     },
     {
-        "title": "Web-Based Mobile Fleet Monitoring System",
-        "short": "A QR-based transport operations dashboard for route monitoring, terminal activity, passenger counts, and trip status.",
-        "tech": ["Django", "QR Tracking", "Maps", "Analytics"],
-        "status": "completed",
-        "image": "projects/web-based-mobile-fleet-monitoring-system.png",
+        "title": "FarmTrack — Farm Operations & Livestock Platform",
+        "short": "Live farm record-keeping platform for tracking livestock health, feeding schedules, and daily farm operations across web and Kotlin Multiplatform mobile.",
+        "description": (
+            "A clean, calm workspace for farm operators to manage animals, feed logs, health events, "
+            "and operational records. Deployed live on Vercel with a companion Kotlin Multiplatform mobile app."
+        ),
+        "tech": ["Django", "Kotlin Multiplatform", "Tailwind CSS", "PostgreSQL", "Vercel"],
+        "status": "maintained",
+        "image": "projects/farmtrack-real.png",
+        "live_url": "https://farmtrack-three.vercel.app",
+        "repo_url": "https://github.com/lanzy-lanzy/farmTrack",
+        "is_featured": True,
     },
     {
-        "title": "Municipal Supply and Resource Request Management System",
-        "short": "An LGU supply request platform for inventory cards, approval workflows, QR tracking, and reporting.",
-        "tech": ["Django", "Inventory", "QR Codes", "Reports"],
+        "title": "IskolarLink — JHCSC Scholarship Management System (SMIS)",
+        "short": "End-to-end scholarship portal streamlining student applications, document verification, approval queues, and merit/need-based scholarship tracking.",
+        "description": (
+            "Built for J.H. Cerilles State College to digitize scholarship intake, eligibility screening, "
+            "multi-stage admin approvals, and applicant status tracking in a clean, responsive Django web portal."
+        ),
+        "tech": ["Django", "Python", "Tailwind CSS", "Workflow", "SQLite"],
         "status": "completed",
-        "image": "projects/municipal-supply-resource-request-management-system.png",
+        "image": "projects/smis-real.png",
+        "live_url": "",
+        "repo_url": "https://github.com/lanzy-lanzy/SMIS",
+        "is_featured": True,
     },
     {
-        "title": "MPDO Integrated Planning and Project Management System",
-        "short": "A municipal planning workspace for project timelines, budgets, barangay mapping, and GIS-linked project monitoring.",
-        "tech": ["Django", "GIS", "Planning", "Dashboards"],
+        "title": "Fleet Monitor — Real-Time Mobile Fleet Management",
+        "short": "Live transport operations dashboard tracking terminals, active drivers, passenger counts, QR-verified trips, and real-time route sync across Zamboanga del Sur.",
+        "description": (
+            "Monitors terminal-to-terminal trips (e.g., Dumingag, Pagadian, Molave) with real-time Firebase sync, "
+            "live trip toast notifications, driver registries, passenger tallies, and operational analytics."
+        ),
+        "tech": ["Django", "QR Tracking", "Firebase Sync", "Analytics", "Tailwind CSS"],
         "status": "completed",
-        "image": "projects/mpdo-integrated-planning-project-management-system.png",
+        "image": "projects/mobile-fleet-real.png",
+        "live_url": "",
+        "repo_url": "https://github.com/lanzy-lanzy/qr",
+        "is_featured": True,
     },
     {
-        "title": "Smart Supply Management System with QR-Based Tracking and AI Forecasting",
-        "short": "An AI-assisted inventory dashboard for QR supply tracking, stock prediction, forecast charts, and supply analytics.",
-        "tech": ["Django", "AI Forecasting", "QR Codes", "Analytics"],
+        "title": "FuelTrack — Dumingag MDRRMO Fuel Liquidation System",
+        "short": "Government fuel consumption and liquidation tracker for emergency vehicles with automatic 5%/1% WHT/VAT computation, gas slip printing, and per-driver usage analytics.",
+        "description": (
+            "Purpose-built for Dumingag MDRRMO ambulance and rescue fleets. Tracks liters consumed, "
+            "monthly fuel spend in PHP, printable gas slips, editable liquidation tables, and per-driver usage bars."
+        ),
+        "tech": ["Django", "Python", "Reports", "Accounting", "SQLite"],
         "status": "completed",
-        "image": "projects/smart-supply-management-qr-ai-forecasting.png",
+        "image": "projects/fuel-liquidation-real.png",
+        "live_url": "",
+        "repo_url": "https://github.com/lanzy-lanzy/fuel-60912-liquidation",
+        "is_featured": True,
     },
     {
-        "title": "Scholarship Management Information System",
-        "short": "A scholarship processing system for student applications, document validation, claim cards, and approval workflows.",
-        "tech": ["Django", "Workflow", "Documents", "QR Claims"],
+        "title": "Lumber Pro — Lumber Yard Inventory & Sales System",
+        "short": "Inventory, sales, and delivery management platform tailored for lumber yards and construction supply businesses with real-time stock analytics.",
+        "description": (
+            "Manages board-foot calculations, timber and plywood stock levels, supplier orders, "
+            "delivery tracking, and revenue dashboards in a modern dark-themed Django application."
+        ),
+        "tech": ["Django", "Inventory", "Sales Analytics", "Tailwind CSS"],
         "status": "completed",
-        "image": "projects/scholarship-management-information-system.png",
+        "image": "projects/lumber-real.png",
+        "live_url": "",
+        "repo_url": "https://github.com/lanzy-lanzy/lumberv2",
+        "is_featured": True,
     },
     {
-        "title": "Prycegas LPG Order and Delivery Management System",
-        "short": "An LPG order and delivery dashboard for cylinder inventory, route tracking, payment status, and dispatch monitoring.",
-        "tech": ["Django", "Delivery", "Inventory", "Payments"],
+        "title": "JHCSC Student Services — Unified Academic Portal",
+        "short": "Centralized student services platform for booking department appointments, tracking academic requests, and accessing campus offices from one dashboard.",
+        "description": (
+            "Connects 8+ college departments and student services into a single appointment and request-tracking "
+            "workflow, reducing queues and paper forms across campus offices."
+        ),
+        "tech": ["Django", "Python", "Appointments", "Tailwind CSS"],
         "status": "completed",
-        "image": "projects/prycegas-lpg-order-delivery-management-system.png",
+        "image": "projects/lgu-supply-real.png",
+        "live_url": "",
+        "repo_url": "https://github.com/lanzy-lanzy/campus_engagement_system",
+        "is_featured": False,
     },
     {
-        "title": "Lumber Management System",
-        "short": "A lumber business platform for board-foot calculations, stock monitoring, supplier orders, and sales analytics.",
-        "tech": ["Django", "Inventory", "Sales", "Calculators"],
+        "title": "SmartSupply — QR Inventory & AI Forecasting System",
+        "short": "Supply chain and inventory platform combining QR-based item tracking, automated stock workflows, and real-time analytics.",
+        "description": (
+            "Helps organizations eliminate manual stock ledgers with QR check-in/out scanning, "
+            "low-stock forecasting, and instant inventory reporting."
+        ),
+        "tech": ["Django", "QR Codes", "AI Forecasting", "Analytics"],
         "status": "completed",
-        "image": "projects/lumber-management-system.png",
-    },
-    {
-        "title": "Tailoring Management System",
-        "short": "A tailoring operations dashboard for garment orders, fabric inventory, task cards, and tailor commission tracking.",
-        "tech": ["Django", "Orders", "Inventory", "Commissions"],
-        "status": "completed",
-        "image": "projects/tailoring-management-system.png",
-    },
-    {
-        "title": "Restobar Reservation and Inventory System",
-        "short": "A restaurant operations system for table reservations, order queues, walk-ins, stock counts, and inventory alerts.",
-        "tech": ["Django", "Reservations", "POS", "Inventory"],
-        "status": "completed",
-        "image": "projects/restobar-reservation-inventory-system.png",
-    },
-    {
-        "title": "Sangguniang Bayan Ordinance Management System",
-        "short": "A searchable public records dashboard for ordinance archives, document cards, council records, and retrieval workflows.",
-        "tech": ["Django", "Search", "Documents", "Records"],
-        "status": "completed",
-        "image": "projects/sangguniang-bayan-ordinance-management-system.png",
-    },
-    {
-        "title": "Lost and Found Management System with AI Matching",
-        "short": "An AI matching platform for found item records, similarity scoring, item scan review, and verification workflows.",
-        "tech": ["Django", "AI Matching", "Computer Vision", "Workflow"],
-        "status": "completed",
-        "image": "projects/lost-and-found-management-system-ai-matching.png",
-    },
-    {
-        "title": "Android Voting Application",
-        "short": "A secure mobile voting concept with biometric login, candidate screens, vote counters, and protected ballot flow.",
-        "tech": ["Android", "Mobile UI", "Biometrics", "Security"],
-        "status": "completed",
-        "image": "projects/android-voting-application.png",
-    },
-    {
-        "title": "Corn Leaf Nutrient Deficiency Analysis App",
-        "short": "An AI crop analysis app for corn leaf scanning, NPK indicators, deficiency probability, and treatment suggestions.",
-        "tech": ["AI", "Computer Vision", "Mobile", "Agriculture"],
-        "status": "completed",
-        "image": "projects/corn-leaf-nutrient-deficiency-analysis-app.png",
-    },
-    {
-        "title": "Tomato Leaf Disease Detection App",
-        "short": "A plant disease detection interface with tomato leaf bounding boxes, disease labels, and model confidence scores.",
-        "tech": ["AI", "Computer Vision", "Mobile", "Agriculture"],
-        "status": "completed",
-        "image": "projects/tomato-leaf-disease-detection-app.png",
-    },
-    {
-        "title": "Offline POS and Inventory Management System",
-        "short": "A local-first POS dashboard with product grids, receipt preview, sales reporting, inventory counts, and offline database status.",
-        "tech": ["POS", "SQLite", "Inventory", "Sales"],
-        "status": "completed",
-        "image": "projects/offline-pos-inventory-management-system.png",
-    },
-    {
-        "title": "Marathon Tracking and Trail Visualization System",
-        "short": "A GPS race monitoring platform for route maps, runner markers, distance stats, pace analytics, and leaderboards.",
-        "tech": ["GPS", "Maps", "Analytics", "Tracking"],
-        "status": "completed",
-        "image": "projects/marathon-tracking-trail-visualization-system.png",
-    },
-    {
-        "title": "Motorcycle Helmet & Rider Detection System",
-        "short": "A traffic computer vision dashboard for helmet detection, rider counting, plate zones, and violation alerts.",
-        "tech": ["Computer Vision", "Detection", "Traffic", "AI"],
-        "status": "completed",
-        "image": "projects/motorcycle-helmet-rider-detection-system.png",
-    },
-    {
-        "title": "Fire and Smoke Detection System",
-        "short": "A real-time hazard monitoring system with camera feeds, fire and smoke detection boxes, alerts, and risk meters.",
-        "tech": ["Computer Vision", "Alerts", "Monitoring", "AI"],
-        "status": "completed",
-        "image": "projects/fire-smoke-detection-system.png",
-    },
-    {
-        "title": "Citizen Reporting and LGU Service Management Platform",
-        "short": "A civic service dashboard for citizen reports, complaint cards, incident mapping, status tracking, and LGU responses.",
-        "tech": ["Django", "Civic Tech", "Maps", "Workflow"],
-        "status": "completed",
-        "image": "projects/citizen-reporting-lgu-service-management-platform.png",
+        "image": "projects/smartsupply-real.png",
+        "live_url": "",
+        "repo_url": "https://github.com/lanzy-lanzy/smartqr",
+        "is_featured": False,
     },
 ]
 
 
 class Command(BaseCommand):
-    help = "Seed the portfolio with real project records and showcase images."
+    help = "Seed the portfolio with real published GitHub projects and verified live screenshots."
 
     def handle(self, *args, **options):
         active_slugs = []
@@ -163,14 +137,14 @@ class Command(BaseCommand):
                 defaults={
                     "title": project["title"],
                     "short_description": project["short"],
-                    "description": project["short"],
+                    "description": project.get("description", project["short"]),
                     "tech_stack": project["tech"],
                     "status": project["status"],
                     "image": project["image"],
-                    "live_url": "",
-                    "repo_url": "",
+                    "live_url": project.get("live_url", ""),
+                    "repo_url": project.get("repo_url", ""),
                     "order": index,
-                    "is_featured": True,
+                    "is_featured": project.get("is_featured", True),
                 },
             )
 
@@ -178,6 +152,6 @@ class Command(BaseCommand):
 
         self.stdout.write(
             self.style.SUCCESS(
-                f"Seeded {len(PROJECTS)} projects and removed {removed} old project records."
+                f"Seeded {len(PROJECTS)} real published projects and removed {removed} old records."
             )
         )

@@ -1,0 +1,84 @@
+<!-- Alpine.js Interactive Project Lightbox / Case Study Modal -->
+<div
+    x-show="preview"
+    x-cloak
+    x-transition.opacity.duration.200ms
+    @keydown.escape.window="preview = null"
+    class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/75 backdrop-blur-sm"
+    role="dialog"
+    aria-modal="true"
+    :aria-label="preview ? preview.title : 'Project preview'"
+    @click.self="preview = null"
+>
+    <template x-if="preview">
+        <div
+            x-transition:enter="transition ease-out duration-200"
+            x-transition:enter-start="opacity-0 scale-95 translate-y-2"
+            x-transition:enter-end="opacity-100 scale-100 translate-y-0"
+            class="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-2xl border border-base-300 bg-base-100 shadow-2xl"
+        >
+            <!-- Top Preview Image -->
+            <div class="relative bg-neutral/95 aspect-[16/10] w-full overflow-hidden">
+                <img
+                    :src="preview.image"
+                    :alt="'Real screenshot of ' + preview.title"
+                    class="w-full h-full object-contain"
+                >
+                <button
+                    type="button"
+                    @click="preview = null"
+                    aria-label="Close project preview"
+                    class="absolute top-4 right-4 inline-flex h-10 w-10 items-center justify-center rounded-full bg-black/65 text-white border border-white/25 hover:bg-black/85 transition cursor-pointer"
+                >
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M18 6 6 18"></path>
+                        <path d="m6 6 12 12"></path>
+                    </svg>
+                </button>
+                <span
+                    class="absolute top-4 left-4 rounded-full bg-black/65 px-3 py-1 text-xs font-medium text-white border border-white/20 backdrop-blur-xs"
+                    x-text="preview.status"
+                ></span>
+            </div>
+
+            <!-- Modal Details -->
+            <div class="p-6 sm:p-8 space-y-5">
+                <div class="space-y-2">
+                    <h3 class="text-2xl font-semibold tracking-tight text-base-content" x-text="preview.title"></h3>
+                    <p class="text-base-content/75 leading-relaxed" x-text="preview.description"></p>
+                </div>
+
+                <!-- Tech Stack -->
+                <div class="flex flex-wrap gap-2" x-show="preview.tech && preview.tech.length">
+                    <template x-for="tag in preview.tech" :key="tag">
+                        <span class="project-tag" x-text="tag"></span>
+                    </template>
+                </div>
+
+                <!-- Actions -->
+                <div class="flex flex-wrap items-center gap-3 pt-3 border-t border-base-300/70">
+                    <template x-if="preview.liveUrl">
+                        <a :href="preview.liveUrl" target="_blank" rel="noopener" class="btn btn-primary">
+                            Visit Live App
+                            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M7 7h10v10"></path>
+                                <path d="M7 17 17 7"></path>
+                            </svg>
+                        </a>
+                    </template>
+                    <template x-if="preview.repoUrl">
+                        <a :href="preview.repoUrl" target="_blank" rel="noopener" class="btn btn-outline">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.02c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.66-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6.01 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.25 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.62-5.49 5.92.43.37.82 1.1.82 2.22v3.29c0 .32.21.7.82.58A12 12 0 0 0 12 .5Z"/>
+                            </svg>
+                            View on GitHub
+                        </a>
+                    </template>
+                    <button type="button" @click="preview = null" class="ml-auto text-sm font-medium text-base-content/65 hover:text-base-content cursor-pointer">
+                        Close
+                    </button>
+                </div>
+            </div>
+        </div>
+    </template>
+</div>
