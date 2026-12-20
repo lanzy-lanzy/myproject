@@ -6,6 +6,32 @@ from portfolio.models import Project
 
 PROJECTS = [
     {
+        "title": "Municipality of Dumingag — eGov",
+        "short": "A public portal for municipal services, announcements and transparency reports in Dumingag, Zamboanga del Sur.",
+        "description": "Residents can find online services, read advisories, check public records and report local concerns directly from the municipal homepage.",
+        "tech": ["Web", "Local government", "Online services"],
+        "status": "maintained",
+        "image": "projects/dumingag.webp",
+        "live_url": "https://dumingag.com/",
+    },
+    {
+        "title": "Dacstar Trucking",
+        "short": "A trucking management system with a fleet overview and a staff sign-in for daily operations.",
+        "description": "The public sign-in screen shows a snapshot of fleet activity over a road map. Staff sign in to access the trucking management tools.",
+        "tech": ["Web", "Fleet management", "Logistics"],
+        "status": "maintained",
+        "image": "projects/dacstar.webp",
+        "live_url": "https://dacstartrucking.com/",
+    },
+    {
+        "title": "MineSafe AI — Mine Monitoring",
+        "short": "A dashboard prototype for monitoring sensor trends, device connectivity and alerts with simulated data.",
+        "description": "MineSafe AI flags stale readings and lets reviewers check camera detections for protective equipment. This proof of concept uses simulated telemetry and has not been tested in a working mine.",
+        "tech": ["Django", "IoT", "Computer vision", "Analytics"],
+        "status": "in_progress",
+        "image": "projects/minesafe.webp",
+    },
+    {
         "title": "TomatoScan — AI Tomato Leaf Disease Detection",
         "short": "Offline-first Android app using a custom-trained YOLOv11s TFLite model (99.83% mAP) and Gemini AI for real-time tomato leaf disease diagnosis, treatment guidance, and scan analytics.",
         "description": (
@@ -123,7 +149,7 @@ PROJECTS = [
 
 
 class Command(BaseCommand):
-    help = "Seed the portfolio with real published GitHub projects and verified live screenshots."
+    help = "Seed the portfolio with portfolio projects and verified live screenshots."
 
     def handle(self, *args, **options):
         active_slugs = []
@@ -152,6 +178,6 @@ class Command(BaseCommand):
 
         self.stdout.write(
             self.style.SUCCESS(
-                f"Seeded {len(PROJECTS)} real published projects and removed {removed} old records."
+                f"Seeded {len(PROJECTS)} portfolio projects and removed {removed} old records."
             )
         )

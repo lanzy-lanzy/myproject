@@ -19,11 +19,13 @@
         >
             <!-- Top Preview Image -->
             <div class="relative bg-neutral/95 aspect-[16/10] w-full overflow-hidden">
-                <img
-                    :src="preview.image"
-                    :alt="'Real screenshot of ' + preview.title"
-                    class="w-full h-full object-contain"
-                >
+                <a :href="preview.image" target="_blank" rel="noopener" aria-label="Open full screenshot">
+                    <img
+                        :src="preview.image"
+                        :alt="'Real screenshot of ' + preview.title"
+                        class="w-full h-full object-contain"
+                    >
+                </a>
                 <button
                     type="button"
                     @click="preview = null"
@@ -59,7 +61,7 @@
                 <div class="flex flex-wrap items-center gap-3 pt-3 border-t border-base-300/70">
                     <template x-if="preview.liveUrl">
                         <a :href="preview.liveUrl" target="_blank" rel="noopener" class="btn btn-primary">
-                            Visit Live App
+                            Visit website
                             <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                 <path d="M7 7h10v10"></path>
                                 <path d="M7 17 17 7"></path>

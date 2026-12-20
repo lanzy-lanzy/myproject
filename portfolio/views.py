@@ -3,7 +3,8 @@ from django.http import JsonResponse
 from django.contrib import messages
 from django.db import DatabaseError
 from django.views.decorators.http import require_http_methods
-from django.views.decorators.csrf import csrf_exempt
+from django.core.exceptions import ValidationError
+from django.core.validators import validate_email
 
 from .models import Skill, Project, TimelineEvent, Service, ContactMessage, SkillCategory
 
@@ -42,7 +43,6 @@ def contact(request):
 
 
 @require_http_methods(["POST"])
-@csrf_exempt
 def contact_submit(request):
     """Handle contact form submission via HTMX"""
     name = request.POST.get('name', '').strip()
@@ -56,33 +56,30 @@ def contact_submit(request):
         errors['name'] = 'Name is required'
     if not email:
         errors['email'] = 'Email is required'
-    elif '@' not in email:
-        errors['email'] = 'Please enter a valid email'
+    else:
+        try:
+            validate_email(email)
+        except ValidationError:
+            errors['email'] = 'Please enter a valid email'
     if not message:
         errors['message'] = 'Message is required'
     
+    if not errors:
+        try:
+            ContactMessage.objects.create(
+                name=name, email=email, subject=subject, message=message
+            )
+        except DatabaseError:
+            errors['form'] = 'Your message could not be saved. Please try again later.'
+
     if errors:
-        if request.headers.get('HX-Request'):
-            return render(request, 'portfolio/partials/contact_form.html', {
-                'errors': errors,
-                'name': name,
-                'email': email,
-                'subject': subject,
-                'message': message,
-            })
-        messages.error(request, 'Please fix the errors in the form.')
-        return redirect('portfolio:contact')
-    
-    try:
-        ContactMessage.objects.create(
-            name=name,
-            email=email,
-            subject=subject,
-            message=message
-        )
-    except DatabaseError:
-        pass
-    
+        template = ('portfolio/partials/contact_form.html'
+                    if request.headers.get('HX-Request') else 'portfolio/contact.html')
+        return render(request, template, {
+            'errors': errors, 'name': name, 'email': email,
+            'subject': subject, 'message': message,
+        })
+
     if request.headers.get('HX-Request'):
         return render(request, 'portfolio/partials/contact_success.html')
     

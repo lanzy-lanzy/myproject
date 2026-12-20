@@ -1,7 +1,14 @@
 from pathlib import Path
 
 from django.conf import settings
-from django.test import SimpleTestCase
+from unittest.mock import patch
+
+from django.contrib.staticfiles import finders
+from django.core.management import call_command
+from django.db import DatabaseError
+from django.test import SimpleTestCase, TestCase
+
+from .models import ContactMessage
 
 
 class BrandAndInteractionRegressionTests(SimpleTestCase):
@@ -55,3 +62,35 @@ class BrandAndInteractionRegressionTests(SimpleTestCase):
 
         self.assertIn("@media (prefers-reduced-motion: reduce)", css)
         self.assertIn(".js .reveal.is-visible", css)
+
+
+class PortfolioTests(TestCase):
+    def test_showcase_on_both_pages(self):
+        call_command("seed_portfolio", verbosity=0)
+        for path in ("/", "/projects/"):
+            response = self.client.get(path)
+            self.assertContains(response, "https://dumingag.com/")
+            self.assertContains(response, "https://dacstartrucking.com/")
+            self.assertContains(response, "MineSafe AI")
+            for name in ("dumingag", "dacstar", "minesafe"):
+                image = f"media/projects/{name}.webp"
+                self.assertTrue(finders.find(str(Path(image))))
+                self.assertContains(response, image)
+
+    def test_secondary_pages_link_back_to_home_sections(self):
+        for path in ("/contact/", "/projects/"):
+            response = self.client.get(path)
+            for section in ("about", "process", "services"):
+                self.assertContains(response, f'href="/#{section}"')
+                self.assertNotContains(response, f'href="#{section}"')
+
+    def test_contact_only_reports_success_after_saving(self):
+        data = {"name": "Test", "email": "test@example.org", "message": "Project inquiry"}
+        with patch.object(ContactMessage.objects, "create", side_effect=DatabaseError):
+            for headers in ({}, {"HX-Request": "true"}):
+                response = self.client.post("/contact/submit/", data, headers=headers)
+                self.assertContains(response, "could not be saved")
+                self.assertContains(response, data["message"])
+        response = self.client.post("/contact/submit/", data, headers={"HX-Request": "true"})
+        self.assertContains(response, "Message sent.")
+        self.assertTrue(ContactMessage.objects.filter(**data).exists())

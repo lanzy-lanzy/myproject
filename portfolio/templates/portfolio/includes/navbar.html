@@ -21,7 +21,7 @@
             <nav class="hidden lg:flex items-center gap-0.5" aria-label="Primary">
                 <a href="{% url 'portfolio:home' %}#about" class="nav-link" data-nav-section="about">About</a>
                 <a href="{% url 'portfolio:home' %}#services" class="nav-link" data-nav-section="services">Services</a>
-                <a href="{% url 'portfolio:projects' %}" class="nav-link {% if current == 'projects' %}is-active{% endif %}" {% if current == 'projects' %}aria-current="page"{% endif %}>Work</a>
+                <a href="{% url 'portfolio:projects' %}" data-nav-section="work" class="nav-link {% if current == 'projects' %}is-active{% endif %}" {% if current == 'projects' %}aria-current="page"{% endif %}>Work</a>
                 <a href="{% url 'portfolio:home' %}#process" class="nav-link" data-nav-section="process">Process</a>
                 <a href="{% url 'portfolio:contact' %}" class="nav-link {% if current == 'contact' %}is-active{% endif %}" {% if current == 'contact' %}aria-current="page"{% endif %}>Contact</a>
             </nav>

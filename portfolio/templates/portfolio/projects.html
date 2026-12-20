@@ -11,8 +11,8 @@
         filter: 'all',
         preview: null,
         groups: {
-            web: ['django', 'python', 'tailwind', 'workflow', 'inventory', 'sales', 'reports', 'accounting', 'appointments', 'vercel'],
-            ai: ['ai', 'yolov11s', 'tflite', 'gemini', 'forecasting', 'vision'],
+            web: ['web', 'django', 'python', 'tailwind', 'workflow', 'inventory', 'sales', 'reports', 'accounting', 'appointments', 'vercel'],
+            ai: ['yolov11s', 'tflite', 'gemini', 'forecasting', 'vision'],
             mobile: ['kotlin', 'android', 'compose', 'camerax', 'room', 'multiplatform'],
             data: ['analytics', 'qr', 'firebase', 'tracking', 'postgresql', 'sqlite']
         },
@@ -30,15 +30,15 @@
     <div class="container-page">
         <div class="grid items-end gap-8 lg:grid-cols-[1.15fr_0.85fr]">
             <div>
-                <p class="eyebrow reveal">Published work</p>
+                <p class="eyebrow reveal">Selected work</p>
                 <h1 class="h-display mt-5 reveal delay-1">
-                    Real systems shipped for<br>
+                    Software for<br>
                     <span class="serif-accent text-primary">real operations.</span>
                 </h1>
             </div>
             <div class="reveal delay-2 space-y-4">
                 <p class="lead max-w-md">
-                    Every project below is a real published repository with verified screenshots — spanning Android AI apps, Django web platforms, and LGU operational tools.
+                    Browse live websites, mobile apps and prototypes. Open a preview for screenshots and details, or follow the website and source links where available.
                 </p>
                 <a href="https://github.com/lanzy-lanzy" target="_blank" rel="noopener" class="link-arrow">
                     Browse all repositories on GitHub (@lanzy-lanzy)
@@ -79,7 +79,7 @@
             </div>
 
             <p class="filter-count" aria-live="polite">
-                {{ projects|length }} published project{{ projects|length|pluralize }}
+                {{ projects|length }} project{{ projects|length|pluralize }}
             </p>
         </div>
 
@@ -136,7 +136,7 @@
                     <div class="project-footer flex flex-wrap items-center gap-4">
                         {% if project.live_url %}
                         <a href="{{ project.live_url }}" class="link-arrow text-primary font-semibold" target="_blank" rel="noopener">
-                            Live Demo
+                            Visit site
                             <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                 <path d="M7 7h10v10"></path>
                                 <path d="M7 17 17 7"></path>

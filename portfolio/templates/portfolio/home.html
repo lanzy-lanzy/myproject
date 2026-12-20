@@ -24,15 +24,15 @@
                 </p>
 
                 <div class="hero-actions reveal delay-3">
-                    <a href="{% url 'portfolio:contact' %}" up-follow class="btn btn-primary">
+                    <a href="{% url 'portfolio:contact' %}" class="btn btn-primary">
                         Start a project
                         <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <path d="M7 7h10v10"></path>
                             <path d="M7 17 17 7"></path>
                         </svg>
                     </a>
-                    <a href="{% url 'portfolio:projects' %}" up-follow class="link-arrow">
-                        View published work
+                    <a href="{% url 'portfolio:projects' %}" class="link-arrow">
+                        View projects
                         <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <path d="M5 12h14"></path>
                             <path d="m13 6 6 6-6 6"></path>
@@ -49,8 +49,8 @@
 
                 <dl class="hero-stats reveal delay-4">
                     <div class="hero-stat">
-                        <dt>Projects delivered</dt>
-                        <dd>{% if project_count %}{{ project_count }}{% else %}20{% endif %}</dd>
+                        <dt>Projects showcased</dt>
+                        <dd>{{ project_count }}</dd>
                     </div>
                     <div class="hero-stat">
                         <dt>Service areas</dt>
@@ -308,15 +308,15 @@
     <div class="container-page">
         <div class="section-head">
             <div>
-                <p class="eyebrow reveal">Published work</p>
-                <h2 class="h-section mt-4 reveal delay-1">Real systems built for real operations.</h2>
+                <p class="eyebrow reveal">Selected work</p>
+                <h2 class="h-section mt-4 reveal delay-1">Websites, apps and prototypes.</h2>
             </div>
             <div class="reveal delay-2">
                 <p class="section-intro">
-                    Published Android AI apps, Django web platforms, and LGU tools — with real screenshots and public GitHub repositories.
+                    Explore the Dumingag municipal portal, Dacstar’s fleet tools and a mine monitoring prototype. Select a screenshot to see the details.
                 </p>
-                <a href="{% url 'portfolio:projects' %}" up-follow class="link-arrow mt-4">
-                    All {% if project_count %}{{ project_count }}{% endif %} published projects
+                <a href="{% url 'portfolio:projects' %}" class="link-arrow mt-4">
+                    All {% if project_count %}{{ project_count }}{% endif %} projects
                     <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M5 12h14"></path>
                         <path d="m13 6 6 6-6 6"></path>
@@ -373,7 +373,7 @@
                     <div class="project-footer flex flex-wrap items-center gap-4">
                         {% if project.live_url %}
                         <a href="{{ project.live_url }}" class="link-arrow text-primary font-semibold" target="_blank" rel="noopener">
-                            Live Demo
+                            Visit site
                             <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                 <path d="M7 7h10v10"></path>
                                 <path d="M7 17 17 7"></path>
