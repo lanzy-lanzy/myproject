@@ -94,7 +94,7 @@
                 <div
                     class="project-media relative cursor-pointer overflow-hidden"
                     @click="preview = {
-                        title: '{{ project.title|escapejs }}',
+                        slug: '{{ project.slug|escapejs }}', title: '{{ project.title|escapejs }}',
                         description: '{{ project.description|default:project.short_description|escapejs }}',
                         image: '{% static 'media/' %}{{ project.image.name }}',
                         status: '{{ project.get_status_display|escapejs }}',
@@ -106,7 +106,9 @@
                     {% if project.image %}
                     <img
                         src="{% static 'media/' %}{{ project.image.name }}"
-                        alt="Real interface screenshot for {{ project.title }}"
+                        {% if project.slug == 'minesafe-ai-mine-monitoring' %}
+                        alt="MineSafe AI detection boxes around a person, helmet and safety vest" style="object-fit: contain"
+                        {% else %}alt="Screenshot of {{ project.title }}"{% endif %}
                         loading="lazy"
                         decoding="async"
                         class="transition-transform duration-500 group-hover:scale-[1.03]"
@@ -134,6 +136,9 @@
                     </div>
                     {% endif %}
                     <div class="project-footer flex flex-wrap items-center gap-4">
+                        {% if project.slug == 'minesafe-ai-mine-monitoring' %}
+                        <a href="{% url 'portfolio:minesafe' %}" class="link-arrow text-primary font-semibold">Watch detection demo →</a>
+                        {% endif %}
                         {% if project.live_url %}
                         <a href="{{ project.live_url }}" class="link-arrow text-primary font-semibold" target="_blank" rel="noopener">
                             Visit site
@@ -156,7 +161,7 @@
                             type="button"
                             class="ml-auto text-xs font-medium text-base-content/60 hover:text-primary transition cursor-pointer"
                             @click="preview = {
-                                title: '{{ project.title|escapejs }}',
+                                slug: '{{ project.slug|escapejs }}', title: '{{ project.title|escapejs }}',
                                 description: '{{ project.description|default:project.short_description|escapejs }}',
                                 image: '{% static 'media/' %}{{ project.image.name }}',
                                 status: '{{ project.get_status_display|escapejs }}',

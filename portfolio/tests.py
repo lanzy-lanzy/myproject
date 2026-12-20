@@ -72,10 +72,20 @@ class PortfolioTests(TestCase):
             self.assertContains(response, "https://dumingag.com/")
             self.assertContains(response, "https://dacstartrucking.com/")
             self.assertContains(response, "MineSafe AI")
-            for name in ("dumingag", "dacstar", "minesafe"):
+            self.assertContains(response, "/projects/minesafe-ai/")
+            self.assertContains(response, "minesafe-ppe.jpg")
+            for name in ("dumingag", "dacstar"):
                 image = f"media/projects/{name}.webp"
                 self.assertTrue(finders.find(str(Path(image))))
                 self.assertContains(response, image)
+
+    def test_minesafe_demo(self):
+        response = self.client.get("/projects/minesafe-ai/")
+        self.assertContains(response, "<video")
+        for filename in ("minesafe-ppe.jpg", "minesafe-underground.mp4", "minesafe-poster.png", "minesafe.webp"):
+            asset = Path("media/projects") / filename
+            self.assertTrue(finders.find(str(asset)))
+            self.assertContains(response, asset.as_posix())
 
     def test_secondary_pages_link_back_to_home_sections(self):
         for path in ("/contact/", "/projects/"):

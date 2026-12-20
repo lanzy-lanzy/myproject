@@ -1,0 +1,60 @@
+{% extends "portfolio/base.html" %}
+{% load static %}
+{% block title %}MineSafe AI · Detection demo | NightlyDev{% endblock %}
+{% block page_id %}projects{% endblock %}
+{% block content %}
+<section class="page-hero">
+    <div class="container-page">
+        <a class="link-arrow" href="{% url 'portfolio:projects' %}">← All projects</a>
+        <h1 class="h-display mt-5">MineSafe <span class="serif-accent text-primary">AI</span></h1>
+        <p class="lead mt-4">I trained a YOLO11n model to detect people, helmets and high-visibility vests. Here’s how it handled a dimly lit underground scene.</p>
+        <div class="work-grid mt-8">
+            <figure class="space-y-4">
+                <video controls playsinline muted preload="metadata" class="w-full rounded-xl"
+                       poster="{% static 'media/projects/minesafe-poster.png' %}" width="640" height="480"
+                       aria-label="Silent underground mine detection test" aria-describedby="clip-summary">
+                    <source src="{% static 'media/projects/minesafe-underground.mp4' %}" type="video/mp4">
+                </video>
+                <figcaption class="text-sm leading-relaxed">
+                    Silent excerpt from <a class="underline" href="https://commons.wikimedia.org/wiki/File:Hazards_in_Motion.webm">Hazards in Motion</a>,
+                    a public-domain NIOSH training film. I sampled eight frames per second and added the model’s predictions.
+                </figcaption>
+            </figure>
+            <div class="space-y-5">
+                <p class="eyebrow">Video test · 8 seconds</p>
+                <h2 class="h-section">What the camera picked up</h2>
+                <p class="lead" id="clip-summary">A miner walks beside heavy equipment. Blue boxes follow the person, orange boxes mark the helmet and green boxes show possible vests.</p>
+                <p>At a 35% confidence threshold, MineSafe AI returned all three labels in 18 of 64 frames. Some vest predictions landed on ordinary clothing or the background.</p>
+                <p>These counts describe model output. A reviewer still needs to check each detection and whether the equipment belongs to the person in view.</p>
+                <a class="link-arrow" href="{% static 'media/projects/minesafe-underground.mp4' %}">Open video ↗</a>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="section">
+    <div class="container-page work-grid">
+        <div class="space-y-5">
+            <p class="eyebrow">Separate test image</p>
+            <h2 class="h-section">Three detections in one frame</h2>
+            <p class="lead">In this workshop image, the model located the worker, the green hard hat and the high-visibility vest.</p>
+            <div class="flex flex-wrap gap-3">
+                <span class="project-tag">Person 93%</span>
+                <span class="project-tag">Helmet 94%</span>
+                <span class="project-tag">Vest 92%</span>
+            </div>
+            <p>These are confidence scores for this image. The prototype also displays simulated sensor readings and device alerts for review.</p>
+            <a class="link-arrow" href="{% static 'media/projects/minesafe.webp' %}">View monitoring dashboard ↗</a>
+        </div>
+        <figure class="space-y-4">
+            <a href="{% static 'media/projects/minesafe-ppe.jpg' %}">
+                <img class="w-full rounded-xl" src="{% static 'media/projects/minesafe-ppe.jpg' %}" alt="A workshop worker with labeled person, helmet and vest detections">
+            </a>
+            <figcaption class="text-sm leading-relaxed">
+                <a class="underline" href="https://docs.ultralytics.com/datasets/detect/construction-ppe/">Ultralytics Construction-PPE Dataset</a>,
+                Ultralytics team, November 2026, <a class="underline" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+                MineSafe AI added boxes, labels and confidence scores.
+            </figcaption>
+        </figure>
+    </div>
+</section>
+{% endblock %}

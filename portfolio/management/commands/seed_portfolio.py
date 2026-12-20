@@ -25,11 +25,11 @@ PROJECTS = [
     },
     {
         "title": "MineSafe AI — Mine Monitoring",
-        "short": "A dashboard prototype for monitoring sensor trends, device connectivity and alerts with simulated data.",
-        "description": "MineSafe AI flags stale readings and lets reviewers check camera detections for protective equipment. This proof of concept uses simulated telemetry and has not been tested in a working mine.",
+        "short": "Watch MineSafe AI detect people and helmets in underground footage and review its vest predictions.",
+        "description": "I trained a YOLO11n model to detect people, helmets and high-visibility vests. The dashboard combines camera review with simulated sensor readings and device alerts.",
         "tech": ["Django", "IoT", "Computer vision", "Analytics"],
         "status": "in_progress",
-        "image": "projects/minesafe.webp",
+        "image": "projects/minesafe-ppe.jpg",
     },
     {
         "title": "TomatoScan — AI Tomato Leaf Disease Detection",
