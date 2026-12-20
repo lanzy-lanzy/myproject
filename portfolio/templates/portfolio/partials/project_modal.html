@@ -60,8 +60,8 @@
 
                 <!-- Actions -->
                 <div class="flex flex-wrap items-center gap-3 pt-3 border-t border-base-300/70">
-                    <template x-if="preview.slug === 'minesafe-ai-mine-monitoring'">
-                        <a href="{% url 'portfolio:minesafe' %}" class="btn btn-primary">Watch detection demo</a>
+                    <template x-if="preview.caseUrl">
+                        <a :href="preview.caseUrl" class="btn btn-primary">Read case study</a>
                     </template>
                     <template x-if="preview.liveUrl">
                         <a :href="preview.liveUrl" target="_blank" rel="noopener" class="btn btn-primary">

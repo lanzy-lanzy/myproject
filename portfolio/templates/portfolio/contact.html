@@ -1,5 +1,6 @@
 {% extends "portfolio/base.html" %}
 
+{% load static %}
 {% block title %}Contact | NightlyDev{% endblock %}
 {% block page_id %}contact{% endblock %}
 
@@ -10,13 +11,14 @@
             <div class="reveal">
                 <p class="eyebrow">Contact</p>
                 <h1 class="h-display mt-5">
-                    Let's make the next step
-                    <span class="serif-accent text-primary">clear.</span>
+                    Get in touch with <span class="serif-accent text-primary">Gerlan.</span>
                 </h1>
-                <p class="lead mt-5">
-                    Tell me what you're building, fixing, or trying to simplify. You'll get a practical reply — not a sales pitch.
-                </p>
-
+                <p class="lead mt-5">I’m available for remote full-stack roles. Email me about your team, the role and what you’re building.</p>
+                <div class="hero-actions">
+                    <a class="link-arrow" href="mailto:gerlandorona@gmail.com">gerlandorona@gmail.com</a>
+                    <a class="link-arrow" href="{% static 'portfolio/Gerlan-Dorona-Resume.pdf' %}" download>Download résumé ↓</a>
+                    <a class="link-arrow" href="https://github.com/lanzy-lanzy">GitHub ↗</a>
+                </div>
                 <dl class="contact-facts">
                     <div class="contact-fact">
                         <dt>Based in</dt>
@@ -34,17 +36,11 @@
                         <dt>Status</dt>
                         <dd>
                             <span class="contact-availability-dot" aria-hidden="true"></span>
-                            Open for select projects
+                            Open to full-stack roles
                         </dd>
                     </div>
                 </dl>
 
-                <aside class="fact-panel mt-8">
-                    <p class="mono-label">Good to know</p>
-                    <p class="body-copy mt-3">
-                        A short note about the outcome you need is enough to start. If the scope is unclear, we'll figure it out together before anyone commits to a build.
-                    </p>
-                </aside>
             </div>
 
             <div class="reveal delay-1">
@@ -58,7 +54,17 @@
                 </div>
                 {% endif %}
 
+                {% if email_only %}
+                <aside class="form-card space-y-5">
+                    <p class="eyebrow">Hiring inquiries</p>
+                    <h2 class="h-card">Start a conversation</h2>
+                    <p class="body-copy">A job description or a short note about your stack is enough to get started. Include your time zone if you’d like to arrange a call.</p>
+                    <a class="btn btn-primary" href="mailto:gerlandorona@gmail.com?subject=Full-stack%20developer%20opportunity">Open email app ↗</a>
+                    <p class="body-copy">You can also copy my address directly from this page.</p>
+                </aside>
+                {% else %}
                 {% include "portfolio/partials/contact_form.html" %}
+                {% endif %}
             </div>
         </div>
     </div>

@@ -1,0 +1,50 @@
+{% extends "portfolio/base.html" %}
+{% load static %}
+{% block title %}{{ study.name }} | Gerlan B. Dorona{% endblock %}
+{% block page_id %}projects{% endblock %}
+{% block content %}
+<section class="page-hero">
+    <div class="container-page">
+        <a href="{% url 'portfolio:projects' %}" class="link-arrow">← All projects</a>
+        <h1 class="h-display mt-5">{{ study.name }}</h1>
+        <div class="work-grid mt-8">
+            <div class="space-y-5">
+                <p class="lead">{{ study.lead }}</p>
+                <div class="project-tags">{% for tech in project.tech_stack %}<span class="project-tag">{{ tech }}</span>{% endfor %}</div>
+                <div class="hero-actions">
+                    {% if project.live_url %}<a class="btn btn-primary" href="{{ project.live_url }}">Visit site ↗</a>{% endif %}
+                    {% if study.extra_url %}<a class="link-arrow" href="{{ study.extra_url }}">{{ study.extra_label }} ↗</a>{% endif %}
+                    {% if project.repo_url %}<a class="link-arrow" href="{{ project.repo_url }}">View source on GitHub ↗</a>{% endif %}
+                </div>
+            </div>
+            <div>
+                {% if study.video %}
+                <video class="w-full rounded-xl" controls muted playsinline preload="metadata" poster="{% static 'media/projects/dashboard.webp' %}" aria-label="Silent Dacstar demonstration with fictional trip and invoice records">
+                    <source src="{% static 'media/projects/' %}{{ study.video }}" type="video/mp4">
+                </video>
+                <p class="body-copy mt-2">34-second walkthrough with fictional records. No audio.</p>
+                {% else %}
+                <a href="{% static 'media/' %}{{ project.image.name }}"><img class="w-full rounded-xl" src="{% static 'media/' %}{{ project.image.name }}" alt="{{ study.name }} interface"></a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+<section class="section">
+    <div class="container-page work-grid">
+        <div class="space-y-5">
+            <h2 class="h-card">My role</h2><p class="body-copy">{{ study.role }}</p>
+            <h2 class="h-card">How it works</h2><p class="body-copy">{{ study.decision }}</p>
+            <h2 class="h-card">Verification</h2><p class="body-copy">{{ study.review }}</p>
+        </div>
+        <div class="space-y-5">
+            {% for image, caption in study.screens %}
+            <figure>
+                <a href="{% static 'media/projects/' %}{{ image }}"><img class="w-full rounded-xl" loading="lazy" src="{% static 'media/projects/' %}{{ image }}" alt="{{ caption }}"></a>
+                <figcaption class="body-copy mt-2">{{ caption }}</figcaption>
+            </figure>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -32,8 +32,8 @@
             <div>
                 <p class="eyebrow reveal">Selected work</p>
                 <h1 class="h-display mt-5 reveal delay-1">
-                    Software for<br>
-                    <span class="serif-accent text-primary">real operations.</span>
+                    Web, mobile and<br>
+                    <span class="serif-accent text-primary">computer vision.</span>
                 </h1>
             </div>
             <div class="reveal delay-2 space-y-4">
@@ -94,7 +94,7 @@
                 <div
                     class="project-media relative cursor-pointer overflow-hidden"
                     @click="preview = {
-                        slug: '{{ project.slug|escapejs }}', title: '{{ project.title|escapejs }}',
+                        caseUrl: '{{ project.case_url|escapejs }}', title: '{{ project.title|escapejs }}',
                         description: '{{ project.description|default:project.short_description|escapejs }}',
                         image: '{% static 'media/' %}{{ project.image.name }}',
                         status: '{{ project.get_status_display|escapejs }}',
@@ -136,8 +136,8 @@
                     </div>
                     {% endif %}
                     <div class="project-footer flex flex-wrap items-center gap-4">
-                        {% if project.slug == 'minesafe-ai-mine-monitoring' %}
-                        <a href="{% url 'portfolio:minesafe' %}" class="link-arrow text-primary font-semibold">Watch detection demo →</a>
+                        {% if project.case_url %}
+                        <a href="{{ project.case_url }}" class="link-arrow text-primary font-semibold">{% if project.slug == 'minesafe-ai-mine-monitoring' %}Watch detection demo{% else %}Case study{% endif %} →</a>
                         {% endif %}
                         {% if project.live_url %}
                         <a href="{{ project.live_url }}" class="link-arrow text-primary font-semibold" target="_blank" rel="noopener">
@@ -161,7 +161,7 @@
                             type="button"
                             class="ml-auto text-xs font-medium text-base-content/60 hover:text-primary transition cursor-pointer"
                             @click="preview = {
-                                slug: '{{ project.slug|escapejs }}', title: '{{ project.title|escapejs }}',
+                                caseUrl: '{{ project.case_url|escapejs }}', title: '{{ project.title|escapejs }}',
                                 description: '{{ project.description|default:project.short_description|escapejs }}',
                                 image: '{% static 'media/' %}{{ project.image.name }}',
                                 status: '{{ project.get_status_display|escapejs }}',

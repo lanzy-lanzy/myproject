@@ -7,20 +7,20 @@ from portfolio.models import Project
 PROJECTS = [
     {
         "title": "Municipality of Dumingag — eGov",
-        "short": "A public portal for municipal services, announcements and transparency reports in Dumingag, Zamboanga del Sur.",
-        "description": "Residents can find online services, read advisories, check public records and report local concerns directly from the municipal homepage.",
-        "tech": ["Web", "Local government", "Online services"],
+        "short": "A municipal website with an AI assistant, searchable ordinances and online services.",
+        "description": "I built the municipal portal with a public AI assistant and a searchable ordinance archive. Residents can find services and check published information.",
+        "tech": ["Django", "HTMX", "Alpine.js", "Tailwind CSS"],
         "status": "maintained",
         "image": "projects/dumingag.webp",
         "live_url": "https://dumingag.com/",
     },
     {
         "title": "Dacstar Trucking",
-        "short": "A trucking management system with a fleet overview and a staff sign-in for daily operations.",
-        "description": "The public sign-in screen shows a snapshot of fleet activity over a road map. Staff sign in to access the trucking management tools.",
-        "tech": ["Web", "Fleet management", "Logistics"],
+        "short": "Dispatch, client billing and weekly reporting in one Django application. Preview uses demo data.",
+        "description": "I connected trips, crews and invoices so dispatch and finance teams can follow the same records. The case study shows the workflow with fictional data.",
+        "tech": ["Django", "REST Framework", "HTMX", "Tailwind CSS"],
         "status": "maintained",
-        "image": "projects/dacstar.webp",
+        "image": "projects/dashboard.webp",
         "live_url": "https://dacstartrucking.com/",
     },
     {
@@ -33,13 +33,8 @@ PROJECTS = [
     },
     {
         "title": "TomatoScan — AI Tomato Leaf Disease Detection",
-        "short": "Offline-first Android app using a custom-trained YOLOv11s TFLite model (99.83% mAP) and Gemini AI for real-time tomato leaf disease diagnosis, treatment guidance, and scan analytics.",
-        "description": (
-            "Built with Kotlin, Jetpack Compose, CameraX, LiteRT (TensorFlow Lite), and Room DB. "
-            "Detects 6 tomato leaf classes (Bacterial Spot, Early Blight, Late Blight, Septoria Leaf Spot, "
-            "Tomato Mosaic Virus, and Healthy) completely offline with 99.83% mAP@50-95 accuracy, "
-            "paired with a liquid-glass UI, live viewfinder torch/focus controls, and structured treatment plans."
-        ),
+        "short": "An Android app that classifies tomato leaves offline and saves scan history on the device.",
+        "description": "CameraX and TensorFlow Lite support offline detection of six leaf conditions. Growers can review saved scans in Room and request optional online reports.",
         "tech": ["Kotlin", "Jetpack Compose", "YOLOv11s TFLite", "CameraX", "Gemini AI", "Room DB"],
         "status": "maintained",
         "image": "projects/tomatoscan-real.png",

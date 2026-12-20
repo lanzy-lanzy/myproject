@@ -63,6 +63,17 @@ class Project(models.Model):
     def __str__(self):
         return self.title
     
+    @property
+    def case_url(self):
+        from django.urls import reverse
+        from .studies import STUDIES
+
+        if self.slug == "minesafe-ai-mine-monitoring":
+            return reverse("portfolio:minesafe")
+        if self.slug in STUDIES:
+            return reverse("portfolio:case", args=[self.slug])
+        return ""
+
     def get_status_display_class(self):
         """Return Tailwind class based on status"""
         status_classes = {

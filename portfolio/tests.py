@@ -74,10 +74,37 @@ class PortfolioTests(TestCase):
             self.assertContains(response, "MineSafe AI")
             self.assertContains(response, "/projects/minesafe-ai/")
             self.assertContains(response, "minesafe-ppe.jpg")
-            for name in ("dumingag", "dacstar"):
+            for name in ("dumingag", "dashboard"):
                 image = f"media/projects/{name}.webp"
                 self.assertTrue(finders.find(str(Path(image))))
                 self.assertContains(response, image)
+
+    def test_studies_and_resume(self):
+        from .studies import STUDIES
+
+        call_command("seed_portfolio", verbosity=0)
+        home = self.client.get("/")
+        resume = "portfolio/Gerlan-Dorona-Resume.pdf"
+        self.assertTrue(finders.find(resume))
+        self.assertContains(home, resume)
+        for slug, study in STUDIES.items():
+            path = f"/projects/{slug}/"
+            self.assertContains(home, path)
+            response = self.client.get(path)
+            self.assertContains(response, study["name"])
+            assets = [image for image, _ in study["screens"]]
+            if "video" in study:
+                assets.append(study["video"])
+            for filename in assets:
+                self.assertContains(response, filename)
+                self.assertTrue(finders.find(str(Path("media/projects") / filename)))
+        self.assertEqual(self.client.get("/projects/unknown/").status_code, 404)
+
+    @patch.dict("os.environ", {"VERCEL": "1"})
+    def test_production_contact_offers_direct_email(self):
+        response = self.client.get("/contact/")
+        self.assertContains(response, "mailto:gerlandorona@gmail.com")
+        self.assertNotContains(response, "/contact/submit/")
 
     def test_minesafe_demo(self):
         response = self.client.get("/projects/minesafe-ai/")
@@ -90,7 +117,7 @@ class PortfolioTests(TestCase):
     def test_secondary_pages_link_back_to_home_sections(self):
         for path in ("/contact/", "/projects/"):
             response = self.client.get(path)
-            for section in ("about", "process", "services"):
+            for section in ("about", "experience", "skills"):
                 self.assertContains(response, f'href="/#{section}"')
                 self.assertNotContains(response, f'href="#{section}"')
 

@@ -1,7 +1,7 @@
 {% extends "portfolio/base.html" %}
 {% load static %}
 
-{% block title %}NightlyDev | Software, systems &amp; device support{% endblock %}
+{% block title %}Gerlan B. Dorona | Full-Stack Developer · Python &amp; Django{% endblock %}
 
 {% block content %}
 <section id="home" class="hero">
@@ -10,34 +10,21 @@
             <div class="hero-copy">
                 <p class="hero-kicker reveal">
                     <span class="hero-status-dot" aria-hidden="true"></span>
-                    Freelance developer &amp; technician
+                    Philippines · Open to remote roles
                 </p>
 
                 <h1 class="h-display mt-6 reveal delay-1">
-                    Useful software.<br>
-                    Reliable hardware.<br>
-                    <span class="serif-accent text-primary">Clear communication.</span>
+                    Gerlan B. Dorona<br>
+                    <span class="serif-accent text-primary">Full-Stack Developer</span>
                 </h1>
 
                 <p class="lead mt-6 reveal delay-2">
-                    I'm Gerlan — I help businesses ship web and mobile systems, apply AI where it actually helps, and keep the computers behind the work running.
+                    I build web applications with Python and Django, and Android apps with Kotlin. My work helps Dumingag residents find municipal services and trucking teams track trips from dispatch to billing.
                 </p>
 
                 <div class="hero-actions reveal delay-3">
-                    <a href="{% url 'portfolio:contact' %}" class="btn btn-primary">
-                        Start a project
-                        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <path d="M7 7h10v10"></path>
-                            <path d="M7 17 17 7"></path>
-                        </svg>
-                    </a>
-                    <a href="{% url 'portfolio:projects' %}" class="link-arrow">
-                        View projects
-                        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <path d="M5 12h14"></path>
-                            <path d="m13 6 6 6-6 6"></path>
-                        </svg>
-                    </a>
+                    <a href="#work" class="btn btn-primary">View my work</a>
+                    <a href="{% static 'portfolio/Gerlan-Dorona-Resume.pdf' %}" download class="btn btn-outline">Download résumé ↓</a>
                     <a href="https://github.com/lanzy-lanzy" target="_blank" rel="noopener" class="link-arrow">
                         GitHub
                         <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -53,12 +40,12 @@
                         <dd>{{ project_count }}</dd>
                     </div>
                     <div class="hero-stat">
-                        <dt>Service areas</dt>
-                        <dd>04</dd>
+                        <dt>Case studies</dt>
+                        <dd>5</dd>
                     </div>
                     <div class="hero-stat">
-                        <dt>Typical reply</dt>
-                        <dd>&lt; 24h</dd>
+                        <dt>Developing since</dt>
+                        <dd>2022</dd>
                     </div>
                 </dl>
             </div>
@@ -68,7 +55,7 @@
                     <div class="portrait-media">
                         <img
                             src="{% static 'portfolio/img/profile.png' %}"
-                            alt="Portrait of Gerlan B. Dorona, developer and computer technician"
+                            alt="Portrait of Gerlan B. Dorona, full-stack developer"
                             width="1024"
                             height="1024"
                             fetchpriority="high"
@@ -77,7 +64,7 @@
                     <figcaption class="portrait-meta">
                         <div>
                             <p class="portrait-name">Gerlan B. Dorona</p>
-                            <p class="portrait-role">Developer &amp; computer technician</p>
+                            <p class="portrait-role">Python, Django &amp; Kotlin</p>
                         </div>
                         <span class="status-pill">Available</span>
                     </figcaption>
@@ -100,220 +87,16 @@
     </div>
 </section>
 
-<div id="skills" class="toolbelt" role="region" aria-label="Technologies and capabilities">
-    <div class="toolbelt-track">
-        <div class="toolbelt-group">
-            <span class="toolbelt-item">Python</span>
-            <span class="toolbelt-item">Django</span>
-            <span class="toolbelt-item">HTMX</span>
-            <span class="toolbelt-item">Tailwind CSS</span>
-            <span class="toolbelt-item">Alpine.js</span>
-            <span class="toolbelt-item">Android</span>
-            <span class="toolbelt-item">Computer vision</span>
-            <span class="toolbelt-item">AI workflows</span>
-            <span class="toolbelt-item">POS &amp; inventory</span>
-            <span class="toolbelt-item">Hardware diagnostics</span>
-        </div>
-        <div class="toolbelt-group" aria-hidden="true">
-            <span class="toolbelt-item">Python</span>
-            <span class="toolbelt-item">Django</span>
-            <span class="toolbelt-item">HTMX</span>
-            <span class="toolbelt-item">Tailwind CSS</span>
-            <span class="toolbelt-item">Alpine.js</span>
-            <span class="toolbelt-item">Android</span>
-            <span class="toolbelt-item">Computer vision</span>
-            <span class="toolbelt-item">AI workflows</span>
-            <span class="toolbelt-item">POS &amp; inventory</span>
-            <span class="toolbelt-item">Hardware diagnostics</span>
-        </div>
-    </div>
-</div>
-
-<section id="about" class="section">
-    <div class="container-page">
-        <div class="section-head">
-            <div>
-                <p class="eyebrow reveal">About</p>
-                <h2 class="h-section mt-4 reveal delay-1">
-                    One partner for the product
-                    <span class="serif-accent">and</span>
-                    the machine it runs on.
-                </h2>
-            </div>
-            <p class="section-intro reveal delay-2">
-                A developer's eye for systems, a technician's respect for the hardware underneath — and a preference for plain answers.
-            </p>
-        </div>
-
-        <div class="about-grid">
-            <div class="about-copy reveal">
-                <p class="about-statement">
-                    The best technology work feels simple on the surface, even when there is a lot happening underneath.
-                </p>
-                <p class="body-copy mt-5">
-                    I work across the full layer: planning and building Django systems, shaping mobile-first interfaces, applying AI-assisted workflows, and diagnosing the computers and laptops people depend on every day.
-                </p>
-                <p class="body-copy">
-                    That range means fewer handoffs and more follow-through. You get clear decisions, working software, and someone who can still help when the device — not just the code — is the problem.
-                </p>
-            </div>
-
-            <aside class="fact-panel reveal delay-1" aria-label="At a glance">
-                <p class="mono-label">At a glance</p>
-                <dl>
-                    <div class="fact-row">
-                        <dt class="fact-label">Based in</dt>
-                        <dd class="fact-value">Philippines</dd>
-                    </div>
-                    <div class="fact-row">
-                        <dt class="fact-label">Working</dt>
-                        <dd class="fact-value">Remote worldwide</dd>
-                    </div>
-                    <div class="fact-row">
-                        <dt class="fact-label">Focus</dt>
-                        <dd class="fact-value">Software &amp; hardware</dd>
-                    </div>
-                    <div class="fact-row">
-                        <dt class="fact-label">Reply time</dt>
-                        <dd class="fact-value">Within 24 hours</dd>
-                    </div>
-                </dl>
-            </aside>
-        </div>
-    </div>
-</section>
-
-<section id="services" class="section">
-    <div class="container-page">
-        <div class="section-head">
-            <div>
-                <p class="eyebrow reveal">Services</p>
-                <h2 class="h-section mt-4 reveal delay-1">Built around the work you actually do.</h2>
-            </div>
-            <div class="reveal delay-2">
-                <p class="section-intro">
-                    From first prototype to the machine on your desk — one practical thread from problem to result.
-                </p>
-                <a href="{% url 'portfolio:contact' %}" class="link-arrow mt-4">
-                    Discuss a project
-                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M5 12h14"></path>
-                        <path d="m13 6 6 6-6 6"></path>
-                    </svg>
-                </a>
-            </div>
-        </div>
-
-        {% if services %}
-        <div class="service-grid">
-            {% for service in services %}
-            <a href="{% url 'portfolio:contact' %}" class="service-card group reveal" style="--reveal-delay: {% widthratio forloop.counter0 1 70 %}ms" aria-label="Discuss {{ service.title }}">
-                <div class="service-top">
-                    <span class="service-icon">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <path d="m12 3-9 5 9 5 9-5-9-5Z"></path>
-                            <path d="m3 13 9 5 9-5"></path>
-                        </svg>
-                    </span>
-                    <span class="service-index">{{ forloop.counter|stringformat:"02d" }}</span>
-                </div>
-                <h3 class="h-card service-title">{{ service.title }}</h3>
-                <p class="service-copy">{{ service.description }}</p>
-            </a>
-            {% endfor %}
-        </div>
-        {% else %}
-        <div class="service-grid">
-            <a href="{% url 'portfolio:contact' %}" class="service-card reveal" style="--reveal-delay: 0ms" aria-label="Discuss web system development">
-                <div class="service-top">
-                    <span class="service-icon">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <path d="m16 18 6-6-6-6"></path>
-                            <path d="m8 6-6 6 6 6"></path>
-                        </svg>
-                    </span>
-                    <span class="service-index">01</span>
-                </div>
-                <h3 class="h-card service-title">Web systems &amp; product development</h3>
-                <p class="service-copy">Django-backed portals, dashboards, and business tools built around real workflows — not demos.</p>
-                <div class="service-tags">
-                    <span class="service-tag">Django</span>
-                    <span class="service-tag">HTMX</span>
-                    <span class="service-tag">Tailwind</span>
-                </div>
-            </a>
-
-            <a href="{% url 'portfolio:contact' %}" class="service-card reveal" style="--reveal-delay: 70ms" aria-label="Discuss mobile app development">
-                <div class="service-top">
-                    <span class="service-icon">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <rect width="14" height="20" x="5" y="2" rx="2"></rect>
-                            <path d="M12 18h.01"></path>
-                        </svg>
-                    </span>
-                    <span class="service-index">02</span>
-                </div>
-                <h3 class="h-card service-title">Mobile experiences</h3>
-                <p class="service-copy">Android-first applications with clear flows, clean interfaces, and dependable behavior where connectivity is thin.</p>
-                <div class="service-tags">
-                    <span class="service-tag">Android</span>
-                    <span class="service-tag">APIs</span>
-                    <span class="service-tag">Offline-first</span>
-                </div>
-            </a>
-
-            <a href="{% url 'portfolio:contact' %}" class="service-card reveal" style="--reveal-delay: 140ms" aria-label="Discuss AI-assisted development">
-                <div class="service-top">
-                    <span class="service-icon">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <path d="m12 3 1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z"></path>
-                            <path d="M19 15v3"></path>
-                            <path d="M17.5 16.5h3"></path>
-                        </svg>
-                    </span>
-                    <span class="service-index">03</span>
-                </div>
-                <h3 class="h-card service-title">AI-assisted workflows</h3>
-                <p class="service-copy">Practical AI features and automations that reduce repetitive work while keeping important decisions human-reviewed.</p>
-                <div class="service-tags">
-                    <span class="service-tag">Computer vision</span>
-                    <span class="service-tag">Automation</span>
-                    <span class="service-tag">Prototyping</span>
-                </div>
-            </a>
-
-            <a href="{% url 'portfolio:contact' %}" class="service-card reveal" style="--reveal-delay: 210ms" aria-label="Discuss computer and laptop repair">
-                <div class="service-top">
-                    <span class="service-icon">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76Z"></path>
-                        </svg>
-                    </span>
-                    <span class="service-index">04</span>
-                </div>
-                <h3 class="h-card service-title">Computer &amp; laptop support</h3>
-                <p class="service-copy">Diagnostics, upgrades, system cleanup, and maintenance that keep everyday devices fast, stable, and ready.</p>
-                <div class="service-tags">
-                    <span class="service-tag">Diagnostics</span>
-                    <span class="service-tag">Upgrades</span>
-                    <span class="service-tag">Tune-ups</span>
-                </div>
-            </a>
-        </div>
-        {% endif %}
-    </div>
-</section>
-
 <section id="work" class="section" x-data="{ preview: null }">
     <div class="container-page">
         <div class="section-head">
             <div>
-                <p class="eyebrow reveal">Selected work</p>
-                <h2 class="h-section mt-4 reveal delay-1">Websites, apps and prototypes.</h2>
+                <p class="eyebrow reveal">Engineering portfolio</p>
+                <h2 class="h-section mt-4 reveal delay-1">Selected projects</h2>
             </div>
             <div class="reveal delay-2">
                 <p class="section-intro">
-                    Explore the Dumingag municipal portal, Dacstar’s fleet tools and a mine monitoring prototype. Select a screenshot to see the details.
+                    Explore live applications, technical decisions and test results. Each screenshot opens a preview.
                 </p>
                 <a href="{% url 'portfolio:projects' %}" class="link-arrow mt-4">
                     All {% if project_count %}{{ project_count }}{% endif %} projects
@@ -327,12 +110,12 @@
 
         {% if projects %}
         <div class="work-grid">
-            {% for project in projects|slice:":6" %}
+            {% for project in projects %}
             <article class="project-card group reveal" style="--reveal-delay: {% widthratio forloop.counter0 1 70 %}ms">
                 <div
                     class="project-media relative cursor-pointer overflow-hidden"
                     @click="preview = {
-                        slug: '{{ project.slug|escapejs }}', title: '{{ project.title|escapejs }}',
+                        caseUrl: '{{ project.case_url|escapejs }}', title: '{{ project.title|escapejs }}',
                         description: '{{ project.description|default:project.short_description|escapejs }}',
                         image: '{% static 'media/' %}{{ project.image.name }}',
                         status: '{{ project.get_status_display|escapejs }}',
@@ -360,7 +143,7 @@
                 </div>
                 <div class="project-body">
                     <div class="project-meta">
-                        <span>Case {{ forloop.counter|stringformat:"02d" }}</span>
+                        <span>Project {{ forloop.counter|stringformat:"02d" }}</span>
                         <span class="project-status">{{ project.get_status_display }}</span>
                     </div>
                     <h3 class="project-title">{{ project.title }}</h3>
@@ -373,8 +156,8 @@
                     </div>
                     {% endif %}
                     <div class="project-footer flex flex-wrap items-center gap-4">
-                        {% if project.slug == 'minesafe-ai-mine-monitoring' %}
-                        <a href="{% url 'portfolio:minesafe' %}" class="link-arrow text-primary font-semibold">Watch detection demo →</a>
+                        {% if project.case_url %}
+                        <a href="{{ project.case_url }}" class="link-arrow text-primary font-semibold">{% if project.slug == 'minesafe-ai-mine-monitoring' %}Watch detection demo{% else %}Case study{% endif %} →</a>
                         {% endif %}
                         {% if project.live_url %}
                         <a href="{{ project.live_url }}" class="link-arrow text-primary font-semibold" target="_blank" rel="noopener">
@@ -398,7 +181,7 @@
                             type="button"
                             class="ml-auto text-xs font-medium text-base-content/60 hover:text-primary transition cursor-pointer"
                             @click="preview = {
-                                slug: '{{ project.slug|escapejs }}', title: '{{ project.title|escapejs }}',
+                                caseUrl: '{{ project.case_url|escapejs }}', title: '{{ project.title|escapejs }}',
                                 description: '{{ project.description|default:project.short_description|escapejs }}',
                                 image: '{% static 'media/' %}{{ project.image.name }}',
                                 status: '{{ project.get_status_display|escapejs }}',
@@ -424,70 +207,73 @@
     {% include "portfolio/partials/project_modal.html" %}
 </section>
 
-<section id="process" class="section">
-    <div class="container-page">
-        <div class="section-head">
-            <div>
-                <p class="eyebrow reveal">Process</p>
-                <h2 class="h-section mt-4 reveal delay-1">A clear process, from first message to after launch.</h2>
-            </div>
-            <p class="section-intro reveal delay-2">
-                You always know what is happening, what comes next, and why — with room to change course before it costs you.
-            </p>
-        </div>
 
-        <div class="process-grid">
-            <article class="process-step reveal">
-                <p class="process-number">01</p>
-                <h3 class="h-card">Discover</h3>
-                <p>We define the problem, the people using it, and what success should look like before any code gets written.</p>
+<section class="section" id="about">
+    <div class="container-page work-grid">
+        <div>
+            <p class="eyebrow">About me</p>
+            <h2 class="h-section mt-4">From requirements to release</h2>
+            <p class="lead mt-5">I’m an independent developer based in Dumingag, Philippines. I work with government offices, businesses and academic clients to turn everyday tasks into software.</p>
+            <p class="body-copy mt-4">I start by mapping who enters a record, who approves it and what happens when it changes. That guides how I design the database, permissions and screens. After release, I support the people using the system.</p>
+        </div>
+        <div class="fact-panel">
+            <p class="eyebrow">Education</p>
+            <h3 class="h-card mt-4">Bachelor of Science in Information Technology</h3>
+            <p class="body-copy mt-2">Josefina H. Cerilles State College, Dumingag Campus, 2015</p>
+            <p class="eyebrow mt-8">Additional expertise</p>
+            <p class="body-copy mt-3">Computer repair, network installation and technical instruction. Teaching troubleshooting has helped me explain software problems to people with different levels of technical experience.</p>
+        </div>
+    </div>
+</section>
+<section class="section" id="experience">
+    <div class="container-page">
+        <p class="eyebrow">Experience</p>
+        <h2 class="h-section mt-4">Development and teaching</h2>
+        <div class="work-grid mt-8">
+            <article class="fact-panel">
+                <p class="mono-label">2022 – Present</p>
+                <h3 class="h-card mt-4">Independent full-stack developer</h3>
+                <p class="body-copy mt-3">I design relational databases, implement role-based access and build dashboards and reports. I developed and deployed the Dumingag municipal portal and Dacstar Trucking’s web application.</p>
+                <a class="link-arrow mt-4" href="{% url 'portfolio:case' 'dacstar-trucking' %}">Watch the dispatch workflow →</a>
             </article>
-            <article class="process-step reveal delay-1">
-                <p class="process-number">02</p>
-                <h3 class="h-card">Build</h3>
-                <p>Short iterations and working previews keep decisions visible. You can test the product as it takes shape.</p>
-            </article>
-            <article class="process-step reveal delay-2">
-                <p class="process-number">03</p>
-                <h3 class="h-card">Support</h3>
-                <p>Launch help, documentation, fixes, and hands-on device support — so the system stays useful after delivery.</p>
+            <article class="fact-panel">
+                <p class="mono-label">July – August 2025</p>
+                <h3 class="h-card mt-4">Computer Systems Servicing NC II trainer</h3>
+                <p class="body-copy mt-3">At Dumingag Technological Training School, I prepared competency-based materials and taught network cabling, configuration, connectivity testing and troubleshooting.</p>
             </article>
         </div>
     </div>
 </section>
-
-<section id="cta" class="section">
+<section id="skills" class="section">
     <div class="container-page">
-        <div class="cta-panel reveal">
-            <div class="cta-content">
-                <p class="eyebrow">Start a project</p>
-                <h2 class="cta-title">
-                    Tell me what is
-                    <span class="serif-accent">slowing you down.</span>
-                </h2>
-                <p class="cta-copy">
-                    Whether it is a new app, a manual workflow, or a machine that will not cooperate — I will help you find the most practical path forward.
-                </p>
-                <div class="cta-actions">
-                    <a href="{% url 'portfolio:contact' %}" class="btn btn-primary">
-                        Start a conversation
-                        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <path d="M7 7h10v10"></path>
-                            <path d="M7 17 17 7"></path>
-                        </svg>
-                    </a>
-                    <span class="cta-note">Usually replies within one business day.</span>
-                </div>
-            </div>
-
-            <aside class="cta-brief">
-                <p class="cta-brief-title">A useful first message includes</p>
-                <ul>
-                    <li>The outcome you need</li>
-                    <li>A rough timeline</li>
-                    <li>Budget range, if known</li>
-                </ul>
-            </aside>
+        <p class="eyebrow">Technical skills</p>
+        <h2 class="h-section mt-4">Tools I use in my projects</h2>
+        <div class="work-grid mt-8">
+            <div><h3 class="h-card">Backend and data</h3><p class="body-copy mt-2">Python, Django, Django REST Framework, SQL, SQLite and PostgreSQL</p></div>
+            <div><h3 class="h-card">Frontend</h3><p class="body-copy mt-2">HTML, CSS, JavaScript, Tailwind CSS, HTMX and Alpine.js</p></div>
+            <div><h3 class="h-card">Mobile</h3><p class="body-copy mt-2">Kotlin, Android, Jetpack Compose, Kotlin Multiplatform, CameraX and Room</p></div>
+            <div><h3 class="h-card">Testing and delivery</h3><p class="body-copy mt-2">Git, GitHub, Django tests, Playwright and Vercel</p></div>
+        </div>
+    </div>
+</section>
+<section class="section" id="vision">
+    <div class="container-page work-grid">
+        <div>
+            <p class="eyebrow">Applied AI and computer vision</p>
+            <h2 class="h-section mt-4">How well does MineSafe AI detect safety gear?</h2>
+            <p class="body-copy mt-4">I trained YOLO11n for 50 epochs. On 200 internal test images it scored 90.60% mAP50 and 71.57% mAP50–95. At the app’s confidence threshold, it missed 61 of 294 labeled helmets.</p>
+            <a href="{% url 'portfolio:minesafe' %}" class="link-arrow mt-4">See the footage and limitations →</a>
+        </div>
+        <a href="{% url 'portfolio:minesafe' %}"><img src="{% static 'media/projects/minesafe-poster.png' %}" loading="lazy" alt="MineSafe AI marking a miner and helmet in underground footage" class="rounded-xl w-full"></a>
+    </div>
+</section>
+<section class="section">
+    <div class="container-page">
+        <p class="eyebrow">Contact</p>
+        <h2 class="h-section mt-4">Hiring a full-stack developer?</h2>
+        <div class="hero-actions">
+            <a class="btn btn-primary" href="mailto:gerlandorona@gmail.com">gerlandorona@gmail.com</a>
+            <a class="link-arrow" href="{% static 'portfolio/Gerlan-Dorona-Resume.pdf' %}" download>Download résumé ↓</a>
         </div>
     </div>
 </section>

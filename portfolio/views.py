@@ -1,26 +1,27 @@
-from django.shortcuts import render, redirect
-from django.http import JsonResponse
+import os
+
+from django.shortcuts import get_object_or_404, render, redirect
+from django.http import Http404
 from django.contrib import messages
 from django.db import DatabaseError
 from django.views.decorators.http import require_http_methods
 from django.core.exceptions import ValidationError
 from django.core.validators import validate_email
 
-from .models import Skill, Project, TimelineEvent, Service, ContactMessage, SkillCategory
+from .models import Project, ContactMessage
+from .studies import STUDIES
+
+
+def case(request, slug):
+    if slug not in STUDIES:
+        raise Http404
+    project = get_object_or_404(Project, slug=slug)
+    return render(request, "portfolio/case.html", {"project": project, "study": STUDIES[slug]})
 
 
 def home(request):
-    """Home page with all sections"""
-    skills = Skill.objects.filter(is_featured=True).select_related('category')[:12]
-    projects = Project.objects.filter(is_featured=True)[:10]
-    timeline_events = TimelineEvent.objects.all()[:6]
-    services = Service.objects.filter(is_active=True)[:6]
-    
     context = {
-        'skills': skills,
-        'projects': projects,
-        'timeline_events': timeline_events,
-        'services': services,
+        'projects': Project.objects.filter(is_featured=True)[:6],
         'project_count': Project.objects.count(),
     }
     return render(request, 'portfolio/home.html', context)
@@ -39,7 +40,8 @@ def projects(request):
 
 def contact(request):
     """Contact page"""
-    return render(request, 'portfolio/contact.html')
+    # The deployed SQLite file cannot retain incoming messages on Vercel.
+    return render(request, 'portfolio/contact.html', {'email_only': bool(os.getenv('VERCEL'))})
 
 
 @require_http_methods(["POST"])
